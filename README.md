@@ -66,3 +66,8 @@ The current visual direction is a dark, image-led editorial magazine. Top-level 
 The website navigation, homepage filters and Pages CMS all use the same seven sections: Art, Nature, Culture, Luxury, Dine, Law and Beyond. The top navigation begins with Discover (all stories).
 
 When updating the existing GitHub repository, upload the files and folders from this project at the repository root, preserving their folder structure. Keep `public/uploads/.gitkeep` so the media upload directory remains available. Commit to `main`; Netlify will rebuild automatically.
+
+
+## Manually curate Editor's Picks
+
+In Pages CMS, edit an article and turn on the `Editor's Pick` field. Save it. Published articles with this field enabled appear in the homepage Editor's Picks section, except stories already shown in the hero and sidebar. Turn it off to remove the article from Editor's Picks. The separate `Feature on homepage` field continues to control the lead feature.

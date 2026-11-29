@@ -34,8 +34,8 @@ function renderGrid(){
   const {topStories}=getTopStories(published);
   const topStorySlugs=new Set(topStories.map(a=>a.slug));
   const list=published
-    // "Editor's picks" shows fresh stories, not the hero and sidebar stories already displayed above.
-    .filter(a=>state.filter==="All" ? !topStorySlugs.has(a.slug) : a.category===state.filter)
+    // "Editor's Picks" is curated manually in Pages CMS; don't repeat hero/sidebar stories.
+    .filter(a=>state.filter==="All" ? Boolean(a.editors_pick) && !topStorySlugs.has(a.slug) : a.category===state.filter)
     .filter(a=>!state.query||`${a.title} ${a.excerpt} ${a.category} ${a.location}`.toLowerCase().includes(state.query.toLowerCase()));
   $("#storyGrid").innerHTML=list.slice(0,state.visible).map(card).join("")||`<div class="empty-state">No stories found. Try another section or search.</div>`;
   $("#loadMore").hidden=list.length<=state.visible;

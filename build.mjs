@@ -33,6 +33,7 @@ for (const file of files) {
     image: data.image || '',
     image_alt: data.image_alt || '',
     featured: Boolean(data.featured),
+    editors_pick: Boolean(data.editors_pick),
     status: data.status || 'Published',
     source_name: data.source_name || '',
     source_url: data.source_url || '',
