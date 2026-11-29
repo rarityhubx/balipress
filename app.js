@@ -15,7 +15,16 @@ function renderHome(){
   renderGrid();
 }
 function renderGrid(){
-  const titleMap = {All:"Editor's picks",Art:"Art",Nature:"Nature",Dine:"Dine",Luxury:"Luxury",Style:"Style",Law:"Law"};
+  const titleMap = {
+  All: "Editor's picks",
+  Art: "Art",
+  Nature: "Nature",
+  Culture: "Culture",
+  Luxury: "Luxury",
+  Dine: "Dine",
+  Law: "Law",
+  Beyond: "Beyond"
+};
   $("#sectionTitle").innerHTML = `${esc(titleMap[state.filter] || "Editor's picks")}<span class="red-dot">.</span>`;
   const list=state.articles.filter(a=>a.status!=="Draft")
     .filter(a=>state.filter==="All"||a.category===state.filter)
