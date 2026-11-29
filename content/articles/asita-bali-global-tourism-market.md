@@ -10,7 +10,7 @@ excerpt: A partnership involving ASITA Bali and an international travel platform
 image: /uploads/bali craft.jpg
 image_alt: Travellers exploring a tropical destination
 featured: false
-editors_pick: false
+editors_pick: true
 status: Published
 source_name: BaliNewsID
 source_url: https://balinewsid.com/asita-bali-partners-with-getyourguide-to-bring-local-tourism-products-to-the-global-market/
