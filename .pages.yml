@@ -96,3 +96,6 @@ content:
         label: Open link in new tab
         type: boolean
 
+settings:
+  cache: true
+
