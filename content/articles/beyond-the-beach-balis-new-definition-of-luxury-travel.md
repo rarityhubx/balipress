@@ -10,7 +10,7 @@ excerpt: A new perspective on luxury travel in Bali, where thoughtful
 image: /uploads/anantara uluwatu.jpg
 image_alt: Luxury tropical accommodation in Bali surrounded by lush natural landscapes
 featured: true
-status: Draft
+status: Published
 ---
 *In Bali, luxury is becoming about more than beautiful villas and infinity pools. It is about slowing down, discovering local culture and experiencing the island in a more meaningful way.*
 
