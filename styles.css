@@ -21,4 +21,5 @@
 .editors-section{padding-bottom:58px}
 .latest-all-section{padding-top:38px;border-top:1px solid var(--line)}
 .latest-all-section .section-heading{margin-bottom:28px}
+.editors-section .section-heading{margin-bottom:28px}
 #editorsSection[hidden],#latest[hidden],#hero[hidden]{display:none!important}
