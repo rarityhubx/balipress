@@ -88,3 +88,29 @@
   .footer-contact-details{margin-left:auto}
   .contact-dropdown{right:0}
 }
+
+
+/* CMS-managed responsive partner banner */
+.promo-banner{
+  margin:58px 0 85px;
+  padding:0;
+  min-height:0;
+  border:0;
+  background:transparent;
+}
+.promo-image-link{display:block;width:100%;line-height:0}
+.promo-image-link img{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:none;
+  object-fit:initial;
+}
+a.promo-image-link:hover img{opacity:.92}
+#promoBanner[hidden]{display:none!important}
+@media(max-width:540px){
+  .promo-banner{margin:38px 0 55px}
+  .promo-image-link img{max-height:none}
+}
+
+.editors-section .section-heading{margin-bottom:28px}

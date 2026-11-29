@@ -73,11 +73,25 @@ When updating the existing GitHub repository, upload the files and folders from 
 In Pages CMS, edit an article and turn on the `Editor's Pick` field. Save it. Published articles with this field enabled appear in the homepage Editor's Picks section, except stories already shown in the hero and sidebar. Turn it off to remove the article from Editor's Picks. The separate `Feature on homepage` field continues to control the lead feature.
 
 
-## Homepage editorial structure
+## Homepage structure and promotion banner
 
-The homepage has three levels:
-1. **Featured stories:** published articles with `Feature on homepage` enabled. The newest selected article is the large lead; up to three other selected articles appear in the supporting-story column.
-2. **Editor's Picks:** up to three published articles with `Editor's Pick` enabled, excluding any already selected for the featured area.
-3. **Latest Stories:** every remaining published article, newest first, excluding the articles already displayed in the first two levels.
+The homepage has three editorial levels:
+1. Featured stories: articles with `Feature on homepage` enabled (up to four in the hero area).
+2. Editor's Picks: up to exactly three manually selected articles using `Editor's Pick`. No category filter buttons or Discover More control appears in this section.
+3. Latest Stories: every remaining published article, newest first, excluding articles already shown above.
 
-Both selection fields are independent booleans in Pages CMS. To change the selection, edit the article and toggle the relevant field. Keep no more than three articles selected for Editor's Picks.
+### Manage the promotional banner in Pages CMS
+
+Open **Promotion banner** in the Pages CMS sidebar. Turn on **Show promotion banner**, upload the three responsive image versions, add the destination URL, and choose whether the link opens in a new tab.
+
+Recommended creative sizes:
+- Desktop: 1600 × 320 px
+- Tablet: 1024 × 300 px
+- Mobile: 750 × 500 px
+
+The banner is hidden until enabled and a desktop image is uploaded. Tablet/mobile image variants are used at their corresponding screen widths; if a variant is omitted, the next available image is used as a fallback. The entire image is clickable and opens the configured destination.
+
+
+## Single responsive promotion banner image
+
+Promotion Banner in Pages CMS uses one image field (`banner_image`) for desktop, tablet and mobile. Upload one wide landscape image, recommended 1920 × 600 px (16:5). The website displays the same image proportionally at every viewport width (`width: 100%; height: auto`) so the full composition remains visible without device-specific crops. Set the destination URL to make the full banner clickable.

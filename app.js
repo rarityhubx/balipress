@@ -1,4 +1,4 @@
-const state = { articles: [], query: "", visible: 6, category: "All" };
+const state = { articles: [], query: "", visible: 6, category: "All", banner: null };
 const $ = (s, root=document) => root.querySelector(s);
 const esc = (s="") => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = d => d ? new Date(d+"T00:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}) : "";
@@ -16,8 +16,6 @@ function matchesQuery(a){
 }
 function renderFeatured(){
   const published = publishedArticles();
-  // The Feature on homepage checkbox controls the top feature zone.
-  // First selected story is the large lead; up to three other selected stories sit alongside it.
   const chosen = published.filter(a => Boolean(a.featured)).slice(0,4);
   const lead = chosen[0];
   const side = chosen.slice(1,4);
@@ -34,8 +32,8 @@ function renderHome(){
   const featuredSlugs = new Set(featured.map(a => a.slug));
 
   if (state.category !== "All") {
-    $("#editorsSection").hidden = true;
     $("#hero").hidden = true;
+    $("#editorsSection").hidden = true;
     $("#latest").hidden = false;
     $("#sectionTitle").innerHTML = `${esc(state.category)}<span class="red-dot">.</span>`;
     const categoryStories = published.filter(a => a.category === state.category && matchesQuery(a));
@@ -49,16 +47,15 @@ function renderHome(){
   $("#editorsSection").hidden = false;
   $("#latest").hidden = false;
 
-  // Show at most three manually selected Editor's Picks, excluding top feature stories.
+  // Exactly three manually selected Editor's Picks at most; never repeat featured stories.
   const editorPicks = published
     .filter(a => Boolean(a.editors_pick) && !featuredSlugs.has(a.slug))
     .slice(0,3);
   const editorPickSlugs = new Set(editorPicks.map(a => a.slug));
-  const visiblePicks = editorPicks.filter(matchesQuery);
-  $("#editorsPickGrid").innerHTML = visiblePicks.map(card).join("")
+  $("#editorsPickGrid").innerHTML = editorPicks.filter(matchesQuery).map(card).join("")
     || `<div class="empty-state">No Editor's Picks selected yet.</div>`;
 
-  // Every other published story appears below, newest first.
+  // All other published stories flow into Latest Stories, newest first.
   const latest = published
     .filter(a => !featuredSlugs.has(a.slug) && !editorPickSlugs.has(a.slug))
     .filter(matchesQuery);
@@ -67,8 +64,26 @@ function renderHome(){
     || `<div class="empty-state">No more stories to display.</div>`;
   $("#loadMore").hidden = latest.length <= state.visible;
 }
-function renderGrid(){
-  renderHome();
+function renderGrid(){ renderHome(); }
+
+function renderPromoBanner(){
+  const b = state.banner || {};
+  const section = $("#promoBanner");
+  const content = $("#promoBannerContent");
+  const imageUrl = (b.banner_image || "").trim();
+  if (!b.enabled || !imageUrl) {
+    section.hidden = true;
+    return;
+  }
+  const image = esc(imageUrl);
+  const alt = esc(b.alt_text || "BaliPress partner promotion");
+  const href = (b.destination_url || "").trim();
+  const target = b.open_new_tab ? ' target="_blank" rel="noopener noreferrer"' : '';
+  const visual = `<img src="${image}" alt="${alt}" loading="lazy">`;
+  content.innerHTML = href
+    ? `<a class="promo-image-link" href="${esc(href)}"${target} aria-label="${alt}">${visual}</a>`
+    : `<div class="promo-image-link">${visual}</div>`;
+  section.hidden = false;
 }
 function renderArticle(){
   const slug=decodeURIComponent(location.hash.split("/")[2]||"");
@@ -90,9 +105,16 @@ async function init(){
   } catch (e) {
     console.error("BaliPress article feed error:", e);
     $("#hero").innerHTML = '<p class="empty-state">Stories could not load. Please try again shortly.</p>';
-    $("#storyGrid").innerHTML = '<p class="empty-state">The article feed is unavailable. Please check the latest site deployment.</p>';
+    $("#latestGrid").innerHTML = '<p class="empty-state">The article feed is unavailable. Please check the latest site deployment.</p>';
     return;
   }
+  try {
+    const bannerResponse = await fetch("/promo-banner.json");
+    if (bannerResponse.ok) state.banner = await bannerResponse.json();
+  } catch (e) {
+    console.warn("BaliPress promotion banner settings could not be loaded.", e);
+  }
+  renderPromoBanner();
   renderHome();
   if(location.hash.startsWith("#/story/"))renderArticle();
 }

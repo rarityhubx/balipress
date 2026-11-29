@@ -44,6 +44,15 @@ for (const file of files) {
 articles.sort((a,b) => new Date(b.date) - new Date(a.date));
 await fs.writeFile(path.join(OUT, 'articles.json'), JSON.stringify(articles, null, 2));
 
+const bannerPath = path.join(ROOT, 'content', 'settings', 'promo-banner.json');
+let promoBanner = { enabled: false, banner_image: '', alt_text: '', destination_url: '', open_new_tab: true };
+try {
+  promoBanner = { ...promoBanner, ...JSON.parse(await fs.readFile(bannerPath, 'utf8')) };
+} catch (error) {
+  console.warn('Promotion banner settings not found; banner remains disabled.');
+}
+await fs.writeFile(path.join(OUT, 'promo-banner.json'), JSON.stringify(promoBanner, null, 2));
+
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://balipress.com/</loc></url>
