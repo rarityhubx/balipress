@@ -1,6 +1,6 @@
 title: "Bali's Tourism Model Faces Renewed Questions After 2027 Travel Warning"
 date: 2026-11-24
-category: Sustainability
+category: Nature
 location: Bali, Indonesia
 author: BaliPress Desk
 excerpt: "Environmental groups say the island's latest international warning should prompt a closer look at land use, water security, waste and the future of tourism."

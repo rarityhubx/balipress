@@ -54,3 +54,8 @@ Search for `BALI PRESS`, `balipress.com`, and the tagline in `index.html` / `app
 ## Netlify forms
 
 A basic newsletter signup form is included as a Netlify form. Enable form detection in the Netlify site dashboard after deployment if you plan to collect subscribers.
+
+
+## BaliPress editorial redesign
+
+The current visual direction is a dark, image-led editorial magazine. Top-level sections are Art, Nature, Dine, Luxury, Style and Law. To add or change these sections, update the category options in `.pages.yml` and the navigation/filter labels in `index.html`.

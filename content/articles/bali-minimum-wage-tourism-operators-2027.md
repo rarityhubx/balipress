@@ -1,6 +1,6 @@
 title: "Bali's 2027 Wage Increase Puts Tourism Operators Under Pressure"
 date: 2026-11-28
-category: Tourism
+category: Law
 location: Denpasar, Bali
 author: BaliPress Desk
 excerpt: "A sharp rise in the provincial minimum wage is prompting recreation and tourism businesses to revisit budgets, staffing plans and pricing ahead of the new year."

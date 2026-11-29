@@ -15,6 +15,8 @@ function renderHome(){
   renderGrid();
 }
 function renderGrid(){
+  const titleMap = {All:"Editor's picks",Art:"Art",Nature:"Nature",Dine:"Dine",Luxury:"Luxury",Style:"Style",Law:"Law"};
+  $("#sectionTitle").innerHTML = `${esc(titleMap[state.filter] || "Editor's picks")}<span class="red-dot">.</span>`;
   const list=state.articles.filter(a=>a.status!=="Draft")
     .filter(a=>state.filter==="All"||a.category===state.filter)
     .filter(a=>!state.query||`${a.title} ${a.excerpt} ${a.category} ${a.location}`.toLowerCase().includes(state.query.toLowerCase()));
@@ -37,13 +39,13 @@ async function init(){
   renderHome();
   if(location.hash.startsWith("#/story/"))renderArticle();
 }
-$("#filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;state.filter=b.dataset.filter;state.visible=6;document.querySelectorAll(".filter-chip").forEach(x=>x.classList.toggle("selected",x===b));renderGrid()});
+$("#filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;state.filter=b.dataset.filter;state.visible=6;document.querySelectorAll(".filter-chip").forEach(x=>x.classList.toggle("selected",x===b));document.querySelectorAll(".nav-link").forEach(x=>x.classList.toggle("active",x.dataset.category===state.filter));renderGrid()});
 $("#loadMore").addEventListener("click",()=>{state.visible+=6;renderGrid()});
 $("#searchToggle").addEventListener("click",()=>{$("#searchPanel").hidden=!$("#searchPanel").hidden;$("#searchInput").focus()});
 $("#searchClose").addEventListener("click",()=>{$("#searchPanel").hidden=true;state.query="";$("#searchInput").value="";renderGrid()});
 $("#searchInput").addEventListener("input",e=>{state.query=e.target.value;state.visible=12;$("#latest").scrollIntoView({behavior:"smooth",block:"start"});renderGrid()});
 $("#menuToggle").addEventListener("click",()=>$("#mainNav").classList.toggle("open"));
-$("#mainNav").addEventListener("click",e=>{const a=e.target.closest("[data-category]");if(!a)return;state.filter=a.dataset.category;document.querySelectorAll(".filter-chip").forEach(x=>x.classList.toggle("selected",x.dataset.filter===state.filter));renderGrid();$("#mainNav").classList.remove("open")});
+$("#mainNav").addEventListener("click",e=>{const a=e.target.closest("[data-category]");if(!a)return;state.filter=a.dataset.category;state.visible=6;document.querySelectorAll(".filter-chip").forEach(x=>x.classList.toggle("selected",x.dataset.filter===state.filter));document.querySelectorAll(".nav-link").forEach(x=>x.classList.toggle("active",x===a));renderGrid();$("#mainNav").classList.remove("open");});
 $("#backHome").addEventListener("click",()=>{location.hash="";window.scrollTo(0,0)});
 window.addEventListener("hashchange",()=>{if(location.hash.startsWith("#/story/"))renderArticle();else home()});
 init();

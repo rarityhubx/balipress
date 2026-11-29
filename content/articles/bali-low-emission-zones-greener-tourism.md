@@ -1,6 +1,6 @@
 title: "Six Bali Destinations Set to Promote Lower-Emission Tourism"
 date: 2026-10-12
-category: Travel
+category: Nature
 location: Bali, Indonesia
 author: BaliPress Desk
 excerpt: "A low-emission zone initiative puts transport, visitor movement and the environmental footprint of popular destinations in focus."
