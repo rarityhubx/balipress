@@ -21,5 +21,70 @@
 .editors-section{padding-bottom:58px}
 .latest-all-section{padding-top:38px;border-top:1px solid var(--line)}
 .latest-all-section .section-heading{margin-bottom:28px}
-.editors-section .section-heading{margin-bottom:28px}
 #editorsSection[hidden],#latest[hidden],#hero[hidden]{display:none!important}
+
+
+/* Partner promotion banner */
+.promo-banner{
+  min-height:150px;
+  margin:0 0 85px;
+  padding:28px 42px;
+  background:linear-gradient(110deg,#20251f 0%,#252820 58%,#30241f 100%);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:28px;
+  border-left:3px solid var(--red);
+}
+.promo-copy{max-width:760px}
+.promo-banner .eyebrow{color:var(--red)}
+.promo-banner h2{
+  font:600 clamp(27px,3.5vw,40px)/1.08 var(--serif);
+  margin:8px 0 7px;
+  letter-spacing:-.025em;
+}
+.promo-banner h2 em{color:#d6a99d;font-weight:500}
+.promo-banner p{font-size:11px;line-height:1.6;color:#b5b8ad;margin:0}
+.promo-link{
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  gap:14px;
+  border:1px solid #66695e;
+  padding:13px 17px;
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.12em;
+}
+.promo-link span{color:var(--red);font-size:14px}
+.promo-link:hover{background:var(--red);border-color:var(--red);color:#fff}
+.promo-link:hover span{color:#fff}
+
+/* Footer contact dropdown */
+.footer-contact-details{position:relative}
+.footer-contact-details summary{list-style:none;cursor:pointer}
+.footer-contact-details summary::-webkit-details-marker{display:none}
+.footer-contact{display:inline-flex;align-items:center;gap:10px}
+.contact-chevron{color:var(--red);font-size:14px;transition:transform .2s ease}
+.footer-contact-details[open] .contact-chevron{transform:rotate(45deg)}
+.contact-dropdown{
+  position:absolute;
+  z-index:20;
+  right:0;
+  bottom:calc(100% + 14px);
+  width:min(300px,80vw);
+  padding:18px 20px;
+  background:#20231e;
+  border:1px solid var(--line);
+  box-shadow:0 12px 35px rgba(0,0,0,.35);
+}
+.contact-dropdown>div{display:flex;flex-direction:column;gap:5px;padding:9px 0;border-bottom:1px solid var(--line);font-size:11px;color:#d7d9d1}
+.contact-dropdown>div:last-child{border-bottom:0}
+.contact-label{font-size:8px;letter-spacing:.15em;color:var(--red);font-weight:700}
+@media(max-width:650px){
+  .promo-banner{min-height:0;padding:25px 22px;margin-bottom:55px;align-items:flex-start;flex-direction:column;gap:19px}
+  .promo-banner h2{font-size:30px}
+  .footer-top{align-items:flex-start}
+  .footer-contact-details{margin-left:auto}
+  .contact-dropdown{right:0}
+}
