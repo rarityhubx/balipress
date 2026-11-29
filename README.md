@@ -92,6 +92,15 @@ Recommended creative sizes:
 The banner is hidden until enabled and a desktop image is uploaded. Tablet/mobile image variants are used at their corresponding screen widths; if a variant is omitted, the next available image is used as a fallback. The entire image is clickable and opens the configured destination.
 
 
-## Single responsive promotion banner image
+## Recovery update: homepage and single-image banner
 
-Promotion Banner in Pages CMS uses one image field (`banner_image`) for desktop, tablet and mobile. Upload one wide landscape image, recommended 1920 × 600 px (16:5). The website displays the same image proportionally at every viewport width (`width: 100%; height: auto`) so the full composition remains visible without device-specific crops. Set the destination URL to make the full banner clickable.
+This update keeps the homepage in three distinct levels:
+- Featured Stories: one lead article selected with `Feature on homepage`; the newest published stories fill up to three supporting sidebar slots. If no article is selected, the newest published story is used as the lead so the hero never appears blank.
+- Editor's Picks: up to three manually selected articles using the independent `Editor's Pick` field. These are reserved for this section and excluded from the hero sidebar.
+- Latest Stories: all remaining published articles, newest first, excluding stories already shown above.
+
+The Editor's Picks section has no category-filter row and no Discover More button. The top navigation remains available for category browsing.
+
+Promotion Banner in Pages CMS uses ONE landscape image (`image`) plus alt text and destination URL. Recommended artwork: 1920 × 600 px. The same image scales proportionally on all devices without alternate crops or stretching.
+
+When installing an update, replace `.pages.yml`, `index.html`, `app.js`, `build.mjs`, and `styles.css`; keep `content/articles/` and `public/uploads/` unchanged. Update `content/settings/promo-banner.json` to the single-image schema.

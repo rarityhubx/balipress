@@ -16,15 +16,35 @@ function matchesQuery(a){
 }
 function renderFeatured(){
   const published = publishedArticles();
-  const chosen = published.filter(a => Boolean(a.featured)).slice(0,4);
-  const lead = chosen[0];
-  const side = chosen.slice(1,4);
-  if (!lead) {
-    $("#hero").innerHTML = '<div class="empty-state">No homepage feature selected yet.</div>';
+  if (!published.length) {
+    $("#hero").innerHTML = '<div class="empty-state">No stories have been published yet.</div>';
     return [];
   }
+
+  // Use the editor-selected lead story. If none is selected, fall back to the newest story
+  // so the homepage never renders an empty hero area.
+  const selected = published.filter(a => Boolean(a.featured));
+  const lead = selected[0] || published[0];
+
+  // Supporting stories fill the sidebar. Manually selected Editor's Picks are reserved
+  // for their own section and are never pulled into the featured sidebar.
+  const candidates = [
+    ...selected.filter(a => a.slug !== lead.slug),
+    ...published.filter(a =>
+      a.slug !== lead.slug &&
+      !selected.some(s => s.slug === a.slug) &&
+      !Boolean(a.editors_pick)
+    )
+  ];
+  const seen = new Set([lead.slug]);
+  const side = candidates.filter(a => {
+    if (seen.has(a.slug)) return false;
+    seen.add(a.slug);
+    return true;
+  }).slice(0,3);
+
   $("#hero").innerHTML = `<a class="hero-main" href="${storyLink(lead)}"><img src="${esc(lead.image||imageFallback)}" alt="${esc(lead.image_alt||lead.title)}"><div class="hero-copy"><div class="eyebrow">${esc(lead.category)} / ${esc(lead.location)}</div><h1>${esc(lead.title)}</h1><p>${esc(lead.excerpt)}</p><div class="meta">${fmt(lead.date)} &nbsp;·&nbsp; ${esc(lead.author)} &nbsp;&nbsp; <span class="read-link">READ STORY ↗</span></div></div></a><div class="hero-side">${side.map(a=>`<a class="side-story" href="${storyLink(a)}"><img src="${esc(a.image||imageFallback)}" alt="${esc(a.image_alt||a.title)}"><div><div class="category">${esc(a.category)}</div><h3>${esc(a.title)}</h3><div class="meta">${fmt(a.date)}</div></div></a>`).join("")}</div>`;
-  return chosen;
+  return [lead, ...side];
 }
 function renderHome(){
   const published = publishedArticles();
@@ -70,19 +90,21 @@ function renderPromoBanner(){
   const b = state.banner || {};
   const section = $("#promoBanner");
   const content = $("#promoBannerContent");
-  const imageUrl = (b.banner_image || "").trim();
+  const imageUrl = (b.image || "").trim();
   if (!b.enabled || !imageUrl) {
     section.hidden = true;
+    content.innerHTML = "";
     return;
   }
-  const image = esc(imageUrl);
+
   const alt = esc(b.alt_text || "BaliPress partner promotion");
   const href = (b.destination_url || "").trim();
   const target = b.open_new_tab ? ' target="_blank" rel="noopener noreferrer"' : '';
-  const visual = `<img src="${image}" alt="${alt}" loading="lazy">`;
+  const image = `<img src="${esc(imageUrl)}" alt="${alt}" loading="lazy">`;
+
   content.innerHTML = href
-    ? `<a class="promo-image-link" href="${esc(href)}"${target} aria-label="${alt}">${visual}</a>`
-    : `<div class="promo-image-link">${visual}</div>`;
+    ? `<a class="promo-image-link" href="${esc(href)}"${target} aria-label="${alt}">${image}</a>`
+    : `<div class="promo-image-link">${image}</div>`;
   section.hidden = false;
 }
 function renderArticle(){

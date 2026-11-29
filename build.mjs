@@ -45,7 +45,7 @@ articles.sort((a,b) => new Date(b.date) - new Date(a.date));
 await fs.writeFile(path.join(OUT, 'articles.json'), JSON.stringify(articles, null, 2));
 
 const bannerPath = path.join(ROOT, 'content', 'settings', 'promo-banner.json');
-let promoBanner = { enabled: false, banner_image: '', alt_text: '', destination_url: '', open_new_tab: true };
+let promoBanner = { enabled: false, image: '', alt_text: '', destination_url: '', open_new_tab: true };
 try {
   promoBanner = { ...promoBanner, ...JSON.parse(await fs.readFile(bannerPath, 'utf8')) };
 } catch (error) {

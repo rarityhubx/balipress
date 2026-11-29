@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111210">
-  <meta name="description" content="BaliPress — independent perspectives on art, nature, dining, luxury, style and law across Bali and beyond.">
+  <meta name="description" content="BaliPress — independent perspectives on art, nature, culture, luxury, dining, law and beyond.">
   <title>BaliPress — The Art of Discovery</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,29 +44,25 @@
     <div class="edition-row"><span class="eyebrow">THE BALI EDITION</span><span class="edition-note">Bali is the beginning. The world is the story.</span></div>
     <section class="hero-grid" id="hero"></section>
 
-    <section class="latest-section" id="latest">
-      <div class="section-heading"><div><span class="eyebrow">THE LATEST PERSPECTIVES</span><h2 id="sectionTitle">Editor's picks<span class="red-dot">.</span></h2></div><span class="section-side">CURATED STORIES · BALI & BEYOND</span></div>
-      <div class="filter-row" id="filters">
-        <button class="filter-chip selected" data-filter="All">All stories</button>
-        <button class="filter-chip" data-filter="Art">Art</button>
-        <button class="filter-chip" data-filter="Nature">Nature</button>
-        <button class="filter-chip" data-filter="Culture">Culture</button>
-        <button class="filter-chip" data-filter="Luxury">Luxury</button>
-        <button class="filter-chip" data-filter="Dine">Dine</button>
-        <button class="filter-chip" data-filter="Law">Law</button>
-        <button class="filter-chip" data-filter="Beyond">Beyond</button>
+    <section class="latest-section editors-section" id="editorsSection">
+      <div class="section-heading">
+        <div><span class="eyebrow">THE LATEST PERSPECTIVES</span><h2>Editor's picks<span class="red-dot">.</span></h2></div>
+        <span class="section-side">THREE STORIES SELECTED BY OUR EDITORS</span>
       </div>
-      <div class="story-grid" id="storyGrid"></div>
+      <div class="story-grid" id="editorsPickGrid"></div>
+    </section>
+
+    <section class="latest-section latest-all-section" id="latest">
+      <div class="section-heading">
+        <div><span class="eyebrow">MORE TO DISCOVER</span><h2 id="sectionTitle">Latest stories<span class="red-dot">.</span></h2></div>
+        <span class="section-side">THE LATEST FROM BALI & BEYOND</span>
+      </div>
+      <div class="story-grid" id="latestGrid"></div>
       <div class="load-row"><button class="outline-button" id="loadMore">DISCOVER MORE <span>↓</span></button></div>
     </section>
 
-    <section class="promo-banner" aria-label="BaliPress partner promotion">
-      <div class="promo-copy">
-        <span class="eyebrow light">PARTNER SPOTLIGHT</span>
-        <h2>Offers worth <em>travelling for.</em></h2>
-        <p>Discover selected stays, flights and experiences from BaliPress partners.</p>
-      </div>
-      <a class="promo-link" href="#contactDetails">EXPLORE PARTNERSHIPS <span>↗</span></a>
+    <section class="promo-banner" id="promoBanner" aria-label="BaliPress partner promotion" hidden>
+      <div id="promoBannerContent"></div>
     </section>
   </main>
 
