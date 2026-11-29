@@ -1,3 +1,4 @@
+---
 title: "Six Bali Destinations Set to Promote Lower-Emission Tourism"
 date: 2026-10-12
 category: Nature

@@ -1,3 +1,4 @@
+---
 title: "Bali's Tourism Model Faces Renewed Questions After 2027 Travel Warning"
 date: 2026-11-24
 category: Nature

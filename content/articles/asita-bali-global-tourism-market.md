@@ -1,3 +1,4 @@
+---
 title: "Bali's Local Tourism Products Look Toward a Wider Global Market"
 date: 2026-10-20
 category: Luxury

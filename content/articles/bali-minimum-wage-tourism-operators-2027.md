@@ -1,3 +1,4 @@
+---
 title: "Bali's 2027 Wage Increase Puts Tourism Operators Under Pressure"
 date: 2026-11-28
 category: Law
