@@ -1,0 +1,70 @@
+
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: articles
+    label: Articles
+    type: collection
+    path: content/articles
+    filename: "{primary}.md"
+    view:
+      fields: [title, date, category, status, featured]
+      primary: title
+      sort: [date, title]
+    fields:
+      - name: title
+        label: Headline
+        type: string
+        required: true
+      - name: date
+        label: Publication date
+        type: date
+        required: true
+      - name: category
+        label: Section
+        type: select
+        options:
+          values:
+            - Travel
+            - Tourism
+            - Business
+            - Culture
+            - Sustainability
+            - Policy & Visa
+            - Indonesia
+            - Southeast Asia
+            - Opinion
+      - name: location
+        label: Location
+        type: string
+      - name: author
+        label: Author
+        type: string
+      - name: excerpt
+        label: Short summary
+        type: text
+      - name: image
+        label: Main image
+        type: image
+      - name: image_alt
+        label: Image description
+        type: string
+      - name: featured
+        label: Feature on homepage
+        type: boolean
+      - name: status
+        label: Publishing status
+        type: select
+        options:
+          values: [Published, Draft]
+      - name: source_name
+        label: Original source / attribution
+        type: string
+      - name: source_url
+        label: Source article URL
+        type: string
+      - name: body
+        label: Article
+        type: rich-text
