@@ -52,6 +52,10 @@ content:
       - name: featured
         label: Feature on homepage
         type: boolean
+      - name: editors_pick
+        label: Editor's Pick
+        type: boolean
+        description: Select up to three published articles for the Editor's Picks section.
       - name: status
         label: Publishing status
         type: select
