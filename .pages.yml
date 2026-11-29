@@ -1,4 +1,3 @@
-
 media:
   input: public/uploads
   output: /uploads
@@ -70,3 +69,28 @@ content:
       - name: body
         label: Article
         type: rich-text
+
+
+  - name: promotion_banner
+    label: Promotion Banner
+    type: file
+    path: content/settings/promo-banner.json
+    format: json
+    operations:
+      delete: false
+    fields:
+      - name: enabled
+        label: Show promotion banner
+        type: boolean
+      - name: image
+        label: Banner image
+        type: image
+      - name: alt_text
+        label: Image description
+        type: string
+      - name: destination_url
+        label: Click-through link
+        type: string
+      - name: open_new_tab
+        label: Open link in new tab
+        type: boolean
