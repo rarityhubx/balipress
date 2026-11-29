@@ -96,3 +96,6 @@ content:
         label: Open link in new tab
         type: boolean
 # Refresh BaliPress CMS configuration
+
+settings:
+  cache: true
