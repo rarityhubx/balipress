@@ -1,16 +1,18 @@
 ---
-title: "Six Bali Destinations Set to Promote Lower-Emission Tourism"
+title: Six Bali Destinations Set to Promote Lower-Emission Tourism
 date: 2026-10-12
 category: Nature
 location: Bali, Indonesia
 author: BaliPress Desk
-excerpt: "A low-emission zone initiative puts transport, visitor movement and the environmental footprint of popular destinations in focus."
-image: "https://images.unsplash.com/photo-1604999333679-b86d54738315?auto=format&fit=crop&w=1600&q=85"
-image_alt: "Traditional Balinese landscape with lush greenery"
+excerpt: A low-emission zone initiative puts transport, visitor movement and the
+  environmental footprint of popular destinations in focus.
+image: /uploads/six.jpg
+image_alt: Traditional Balinese landscape with lush greenery
 featured: false
+editors_pick: true
 status: Published
 source_name: BaliNewsID
-source_url: "https://balinewsid.com/six-bali-destinations-designated-as-low-emission-zones-to-promote-greener-tourism/"
+source_url: https://balinewsid.com/six-bali-destinations-designated-as-low-emission-zones-to-promote-greener-tourism/
 ---
 A plan to designate six destinations in Bali as low-emission zones has brought sustainable mobility back into the conversation about the island's visitor economy.
 
