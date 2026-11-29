@@ -71,3 +71,13 @@ When updating the existing GitHub repository, upload the files and folders from 
 ## Manually curate Editor's Picks
 
 In Pages CMS, edit an article and turn on the `Editor's Pick` field. Save it. Published articles with this field enabled appear in the homepage Editor's Picks section, except stories already shown in the hero and sidebar. Turn it off to remove the article from Editor's Picks. The separate `Feature on homepage` field continues to control the lead feature.
+
+
+## Homepage editorial structure
+
+The homepage has three levels:
+1. **Featured stories:** published articles with `Feature on homepage` enabled. The newest selected article is the large lead; up to three other selected articles appear in the supporting-story column.
+2. **Editor's Picks:** up to three published articles with `Editor's Pick` enabled, excluding any already selected for the featured area.
+3. **Latest Stories:** every remaining published article, newest first, excluding the articles already displayed in the first two levels.
+
+Both selection fields are independent booleans in Pages CMS. To change the selection, edit the article and toggle the relevant field. Keep no more than three articles selected for Editor's Picks.

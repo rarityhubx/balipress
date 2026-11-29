@@ -1,44 +1,74 @@
-const state = { articles: [], filter: "All", query: "", visible: 6 };
+const state = { articles: [], query: "", visible: 6, category: "All" };
 const $ = (s, root=document) => root.querySelector(s);
 const esc = (s="") => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = d => d ? new Date(d+"T00:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}) : "";
 const imageFallback = "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=85";
 function storyLink(a){return `/#/story/${encodeURIComponent(a.slug)}`}
 function card(a){return `<article class="story-card"><a href="${storyLink(a)}"><div class="image-wrap"><img loading="lazy" src="${esc(a.image||imageFallback)}" alt="${esc(a.image_alt||a.title)}"></div><div class="category">${esc(a.category)}</div><h3>${esc(a.title)}</h3><p>${esc(a.excerpt)}</p><div class="meta">${esc(a.location)} &nbsp;·&nbsp; ${fmt(a.date)} &nbsp;·&nbsp; ${esc(a.author)}</div></a></article>`}
-function getTopStories(published){
-  const featured=published.find(a=>a.featured)||published[0];
-  const side=published.filter(a=>a.slug!==featured?.slug).slice(0,3);
-  return {featured,side,topStories:[featured,...side].filter(Boolean)};
+function sortNewest(items){
+  return [...items].sort((a,b) => new Date(b.date || 0) - new Date(a.date || 0));
+}
+function publishedArticles(){
+  return sortNewest(state.articles.filter(a => a.status !== "Draft"));
+}
+function matchesQuery(a){
+  return !state.query || `${a.title} ${a.excerpt} ${a.category} ${a.location} ${a.author}`.toLowerCase().includes(state.query.toLowerCase());
+}
+function renderFeatured(){
+  const published = publishedArticles();
+  // The Feature on homepage checkbox controls the top feature zone.
+  // First selected story is the large lead; up to three other selected stories sit alongside it.
+  const chosen = published.filter(a => Boolean(a.featured)).slice(0,4);
+  const lead = chosen[0];
+  const side = chosen.slice(1,4);
+  if (!lead) {
+    $("#hero").innerHTML = '<div class="empty-state">No homepage feature selected yet.</div>';
+    return [];
+  }
+  $("#hero").innerHTML = `<a class="hero-main" href="${storyLink(lead)}"><img src="${esc(lead.image||imageFallback)}" alt="${esc(lead.image_alt||lead.title)}"><div class="hero-copy"><div class="eyebrow">${esc(lead.category)} / ${esc(lead.location)}</div><h1>${esc(lead.title)}</h1><p>${esc(lead.excerpt)}</p><div class="meta">${fmt(lead.date)} &nbsp;·&nbsp; ${esc(lead.author)} &nbsp;&nbsp; <span class="read-link">READ STORY ↗</span></div></div></a><div class="hero-side">${side.map(a=>`<a class="side-story" href="${storyLink(a)}"><img src="${esc(a.image||imageFallback)}" alt="${esc(a.image_alt||a.title)}"><div><div class="category">${esc(a.category)}</div><h3>${esc(a.title)}</h3><div class="meta">${fmt(a.date)}</div></div></a>`).join("")}</div>`;
+  return chosen;
 }
 function renderHome(){
-  const published=state.articles.filter(a=>a.status!=="Draft");
-  const {featured,side}=getTopStories(published);
-  if(featured){
-    $("#hero").innerHTML=`<a class="hero-main" href="${storyLink(featured)}"><img src="${esc(featured.image||imageFallback)}" alt="${esc(featured.image_alt||featured.title)}"><div class="hero-copy"><div class="eyebrow">${esc(featured.category)} / ${esc(featured.location)}</div><h1>${esc(featured.title)}</h1><p>${esc(featured.excerpt)}</p><div class="meta">${fmt(featured.date)} &nbsp;·&nbsp; ${esc(featured.author)} &nbsp;&nbsp; <span class="read-link">READ STORY ↗</span></div></div></a><div class="hero-side">${side.map(a=>`<a class="side-story" href="${storyLink(a)}"><img src="${esc(a.image||imageFallback)}" alt="${esc(a.image_alt||a.title)}"><div><div class="category">${esc(a.category)}</div><h3>${esc(a.title)}</h3><div class="meta">${fmt(a.date)}</div></div></a>`).join("")}</div>`;
+  const published = publishedArticles();
+  const featured = renderFeatured();
+  const featuredSlugs = new Set(featured.map(a => a.slug));
+
+  if (state.category !== "All") {
+    $("#editorsSection").hidden = true;
+    $("#hero").hidden = true;
+    $("#latest").hidden = false;
+    $("#sectionTitle").innerHTML = `${esc(state.category)}<span class="red-dot">.</span>`;
+    const categoryStories = published.filter(a => a.category === state.category && matchesQuery(a));
+    $("#latestGrid").innerHTML = categoryStories.slice(0, state.visible).map(card).join("")
+      || `<div class="empty-state">No ${esc(state.category)} stories published yet.</div>`;
+    $("#loadMore").hidden = categoryStories.length <= state.visible;
+    return;
   }
-  renderGrid();
+
+  $("#hero").hidden = false;
+  $("#editorsSection").hidden = false;
+  $("#latest").hidden = false;
+
+  // Show at most three manually selected Editor's Picks, excluding top feature stories.
+  const editorPicks = published
+    .filter(a => Boolean(a.editors_pick) && !featuredSlugs.has(a.slug))
+    .slice(0,3);
+  const editorPickSlugs = new Set(editorPicks.map(a => a.slug));
+  const visiblePicks = editorPicks.filter(matchesQuery);
+  $("#editorsPickGrid").innerHTML = visiblePicks.map(card).join("")
+    || `<div class="empty-state">No Editor's Picks selected yet.</div>`;
+
+  // Every other published story appears below, newest first.
+  const latest = published
+    .filter(a => !featuredSlugs.has(a.slug) && !editorPickSlugs.has(a.slug))
+    .filter(matchesQuery);
+  $("#sectionTitle").innerHTML = `Latest stories<span class="red-dot">.</span>`;
+  $("#latestGrid").innerHTML = latest.slice(0, state.visible).map(card).join("")
+    || `<div class="empty-state">No more stories to display.</div>`;
+  $("#loadMore").hidden = latest.length <= state.visible;
 }
 function renderGrid(){
-  const titleMap = {
-    All: "Editor's picks",
-    Art: "Art",
-    Nature: "Nature",
-    Culture: "Culture",
-    Luxury: "Luxury",
-    Dine: "Dine",
-    Law: "Law",
-    Beyond: "Beyond"
-  };
-  $("#sectionTitle").innerHTML = `${esc(titleMap[state.filter] || "Editor's picks")}<span class="red-dot">.</span>`;
-  const published=state.articles.filter(a=>a.status!=="Draft");
-  const {topStories}=getTopStories(published);
-  const topStorySlugs=new Set(topStories.map(a=>a.slug));
-  const list=published
-    // "Editor's Picks" is curated manually in Pages CMS; don't repeat hero/sidebar stories.
-    .filter(a=>state.filter==="All" ? Boolean(a.editors_pick) && !topStorySlugs.has(a.slug) : a.category===state.filter)
-    .filter(a=>!state.query||`${a.title} ${a.excerpt} ${a.category} ${a.location}`.toLowerCase().includes(state.query.toLowerCase()));
-  $("#storyGrid").innerHTML=list.slice(0,state.visible).map(card).join("")||`<div class="empty-state">No stories found. Try another section or search.</div>`;
-  $("#loadMore").hidden=list.length<=state.visible;
+  renderHome();
 }
 function renderArticle(){
   const slug=decodeURIComponent(location.hash.split("/")[2]||"");
@@ -66,21 +96,20 @@ async function init(){
   renderHome();
   if(location.hash.startsWith("#/story/"))renderArticle();
 }
-$("#filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;state.filter=b.dataset.filter;state.visible=6;document.querySelectorAll(".filter-chip").forEach(x=>x.classList.toggle("selected",x===b));document.querySelectorAll(".nav-link").forEach(x=>x.classList.toggle("active",x.dataset.category===state.filter));renderGrid()});
-$("#loadMore").addEventListener("click",()=>{state.visible+=6;renderGrid()});
+$("#loadMore").addEventListener("click",()=>{state.visible+=6;renderHome()});
 $("#searchToggle").addEventListener("click",()=>{$("#searchPanel").hidden=!$("#searchPanel").hidden;$("#searchInput").focus()});
-$("#searchClose").addEventListener("click",()=>{$("#searchPanel").hidden=true;state.query="";$("#searchInput").value="";renderGrid()});
-$("#searchInput").addEventListener("input",e=>{state.query=e.target.value;state.visible=12;$("#latest").scrollIntoView({behavior:"smooth",block:"start"});renderGrid()});
+$("#searchClose").addEventListener("click",()=>{$("#searchPanel").hidden=true;state.query="";state.category="All";$("#searchInput").value="";renderHome()});
+$("#searchInput").addEventListener("input",e=>{state.query=e.target.value;state.visible=6;renderHome()});
 $("#menuToggle").addEventListener("click",()=>$("#mainNav").classList.toggle("open"));
-$("#mainNav").addEventListener("click",e=>{
-  const a=e.target.closest("[data-category]");
-  if(!a)return;
-  state.filter=a.dataset.category;
-  state.visible=6;
-  document.querySelectorAll(".filter-chip").forEach(x=>x.classList.toggle("selected",x.dataset.filter===state.filter));
-  document.querySelectorAll(".nav-link").forEach(x=>x.classList.toggle("active",x===a));
-  renderGrid();
+$("#mainNav").addEventListener("click", e => {
+  const link = e.target.closest("[data-category]");
+  if (!link) return;
+  state.category = link.dataset.category || "All";
+  state.visible = 6;
+  document.querySelectorAll(".nav-link").forEach(x => x.classList.toggle("active", x === link));
   $("#mainNav").classList.remove("open");
+  renderHome();
+  $("#latest").scrollIntoView({ behavior: "smooth", block: "start" });
 });
 $("#backHome").addEventListener("click",()=>{location.hash="";window.scrollTo(0,0)});
 window.addEventListener("hashchange",()=>{if(location.hash.startsWith("#/story/"))renderArticle();else home()});

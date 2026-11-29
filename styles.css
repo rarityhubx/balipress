@@ -16,3 +16,9 @@
 @media(max-width:540px){.wrap{width:calc(100% - 30px)}.topline{font-size:7px}.topline-inner{height:27px}.edition-note{font-size:7px}.header-main{height:76px}.brand{font-size:25px}.brand small{font-size:7px}.publish-link{font-size:7px;padding:10px}.icon-button{font-size:23px}.hero-main{min-height:440px}.hero-copy{left:21px;right:21px;bottom:24px}.hero-copy h1{font-size:34px}.hero-copy p{font-size:12px}.hero-side{grid-template-columns:1fr}.side-story{grid-template-columns:105px 1fr;min-height:115px}.side-story img{width:105px;height:105px}.section-heading h2{font-size:32px}.section-side{display:none}.story-grid{grid-template-columns:1fr}.story-card .image-wrap{height:230px}.story-card h3{font-size:24px}.manifesto{padding:42px 20px;margin-bottom:55px}.footer-top{flex-wrap:wrap;gap:20px}.footer-top p{order:3;width:100%}.footer-bottom{font-size:7px;gap:10px}.article-header h1{font-size:39px}.article-body{font-size:16px}.article-hero{height:270px}}
 
 [hidden]{display:none!important}
+
+/* BaliPress homepage: three distinct editorial levels */
+.editors-section{padding-bottom:58px}
+.latest-all-section{padding-top:38px;border-top:1px solid var(--line)}
+.latest-all-section .section-heading{margin-bottom:28px}
+#editorsSection[hidden],#latest[hidden],#hero[hidden]{display:none!important}
