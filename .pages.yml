@@ -95,7 +95,4 @@ content:
       - name: open_new_tab
         label: Open link in new tab
         type: boolean
-# Refresh BaliPress CMS configuration
 
-settings:
-  cache: true
