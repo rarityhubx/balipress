@@ -59,3 +59,10 @@ A basic newsletter signup form is included as a Netlify form. Enable form detect
 ## BaliPress editorial redesign
 
 The current visual direction is a dark, image-led editorial magazine. Top-level sections are Art, Nature, Dine, Luxury, Style and Law. To add or change these sections, update the category options in `.pages.yml` and the navigation/filter labels in `index.html`.
+
+
+## Current editorial sections
+
+The website navigation, homepage filters and Pages CMS all use the same seven sections: Art, Nature, Culture, Luxury, Dine, Law and Beyond. The top navigation begins with Discover (all stories).
+
+When updating the existing GitHub repository, upload the files and folders from this project at the repository root, preserving their folder structure. Keep `public/uploads/.gitkeep` so the media upload directory remains available. Commit to `main`; Netlify will rebuild automatically.

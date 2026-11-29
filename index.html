@@ -22,16 +22,18 @@
         <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
       </div>
     </div>
-<div class="filter-row" id="filters">
-  <button class="filter-chip selected" data-filter="All">All stories</button>
-  <button class="filter-chip" data-filter="Art">Art</button>
-  <button class="filter-chip" data-filter="Nature">Nature</button>
-  <button class="filter-chip" data-filter="Culture">Culture</button>
-  <button class="filter-chip" data-filter="Luxury">Luxury</button>
-  <button class="filter-chip" data-filter="Dine">Dine</button>
-  <button class="filter-chip" data-filter="Law">Law</button>
-  <button class="filter-chip" data-filter="Beyond">Beyond</button>
-</div>
+    <div class="nav-border">
+      <nav class="wrap nav" id="mainNav">
+        <a href="/" class="nav-link active" data-category="All">Discover</a>
+        <a href="#latest" class="nav-link" data-category="Art">Art</a>
+        <a href="#latest" class="nav-link" data-category="Nature">Nature</a>
+        <a href="#latest" class="nav-link" data-category="Culture">Culture</a>
+        <a href="#latest" class="nav-link" data-category="Luxury">Luxury</a>
+        <a href="#latest" class="nav-link" data-category="Dine">Dine</a>
+        <a href="#latest" class="nav-link" data-category="Law">Law</a>
+        <a href="#latest" class="nav-link" data-category="Beyond">Beyond</a>
+      </nav>
+    </div>
     <div class="search-panel wrap" id="searchPanel" hidden>
       <input id="searchInput" type="search" placeholder="Search stories, places and people…" aria-label="Search stories">
       <button id="searchClose" class="text-button">Close</button>
@@ -48,10 +50,11 @@
         <button class="filter-chip selected" data-filter="All">All stories</button>
         <button class="filter-chip" data-filter="Art">Art</button>
         <button class="filter-chip" data-filter="Nature">Nature</button>
-        <button class="filter-chip" data-filter="Dine">Dine</button>
+        <button class="filter-chip" data-filter="Culture">Culture</button>
         <button class="filter-chip" data-filter="Luxury">Luxury</button>
-        <button class="filter-chip" data-filter="Style">Style</button>
+        <button class="filter-chip" data-filter="Dine">Dine</button>
         <button class="filter-chip" data-filter="Law">Law</button>
+        <button class="filter-chip" data-filter="Beyond">Beyond</button>
       </div>
       <div class="story-grid" id="storyGrid"></div>
       <div class="load-row"><button class="outline-button" id="loadMore">DISCOVER MORE <span>↓</span></button></div>

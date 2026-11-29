@@ -16,15 +16,15 @@ function renderHome(){
 }
 function renderGrid(){
   const titleMap = {
-  All: "Editor's picks",
-  Art: "Art",
-  Nature: "Nature",
-  Culture: "Culture",
-  Luxury: "Luxury",
-  Dine: "Dine",
-  Law: "Law",
-  Beyond: "Beyond"
-};
+    All: "Editor's picks",
+    Art: "Art",
+    Nature: "Nature",
+    Culture: "Culture",
+    Luxury: "Luxury",
+    Dine: "Dine",
+    Law: "Law",
+    Beyond: "Beyond"
+  };
   $("#sectionTitle").innerHTML = `${esc(titleMap[state.filter] || "Editor's picks")}<span class="red-dot">.</span>`;
   const list=state.articles.filter(a=>a.status!=="Draft")
     .filter(a=>state.filter==="All"||a.category===state.filter)
@@ -44,7 +44,17 @@ function home(){ $("#articleView").hidden=true;$("#homeView").hidden=false; }
 async function init(){
   $("#today").textContent=new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"});
   $("#year").textContent=new Date().getFullYear();
-  try{state.articles=await fetch("/articles.json").then(r=>r.json())}catch(e){$("#hero").innerHTML='<p>Articles are loading. Please refresh in a moment.</p>';return}
+  try {
+    const response = await fetch("/articles.json");
+    if (!response.ok) throw new Error(`Article feed returned ${response.status}`);
+    state.articles = await response.json();
+    if (!Array.isArray(state.articles)) throw new Error("Article feed is not a list");
+  } catch (e) {
+    console.error("BaliPress article feed error:", e);
+    $("#hero").innerHTML = '<p class="empty-state">Stories could not load. Please try again shortly.</p>';
+    $("#storyGrid").innerHTML = '<p class="empty-state">The article feed is unavailable. Please check the latest site deployment.</p>';
+    return;
+  }
   renderHome();
   if(location.hash.startsWith("#/story/"))renderArticle();
 }
@@ -54,7 +64,16 @@ $("#searchToggle").addEventListener("click",()=>{$("#searchPanel").hidden=!$("#s
 $("#searchClose").addEventListener("click",()=>{$("#searchPanel").hidden=true;state.query="";$("#searchInput").value="";renderGrid()});
 $("#searchInput").addEventListener("input",e=>{state.query=e.target.value;state.visible=12;$("#latest").scrollIntoView({behavior:"smooth",block:"start"});renderGrid()});
 $("#menuToggle").addEventListener("click",()=>$("#mainNav").classList.toggle("open"));
-$("#mainNav").addEventListener("click",e=>{const a=e.target.closest("[data-category]");if(!a)return;state.filter=a.dataset.category;state.visible=6;document.querySelectorAll(".filter-chip").forEach(x=>x.classList.toggle("selected",x.dataset.filter===state.filter));document.querySelectorAll(".nav-link").forEach(x=>x.classList.toggle("active",x===a));renderGrid();$("#mainNav").classList.remove("open");});
+$("#mainNav").addEventListener("click",e=>{
+  const a=e.target.closest("[data-category]");
+  if(!a)return;
+  state.filter=a.dataset.category;
+  state.visible=6;
+  document.querySelectorAll(".filter-chip").forEach(x=>x.classList.toggle("selected",x.dataset.filter===state.filter));
+  document.querySelectorAll(".nav-link").forEach(x=>x.classList.toggle("active",x===a));
+  renderGrid();
+  $("#mainNav").classList.remove("open");
+});
 $("#backHome").addEventListener("click",()=>{location.hash="";window.scrollTo(0,0)});
 window.addEventListener("hashchange",()=>{if(location.hash.startsWith("#/story/"))renderArticle();else home()});
 init();
