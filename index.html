@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="Independent reporting from Bali, Indonesia and Southeast Asia.">
+  <title>BaliPress — Bali is the beginning. The world is the story.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="topline"><div class="wrap topline-inner"><span>INDEPENDENT JOURNALISM FROM THE ISLANDS</span><span id="today"></span></div></div>
+  <header class="site-header">
+    <div class="wrap header-main">
+      <a class="brand" href="/" aria-label="BaliPress home"><span class="brand-mark">B</span><span>BALI<span class="brand-red">PRESS</span><small>THE ISLAND. THE REGION. THE STORY.</small></span></a>
+      <div class="header-actions">
+        <button class="icon-button" id="searchToggle" aria-label="Open search">⌕</button>
+        <a class="publish-link" href="https://app.pagescms.org/" target="_blank" rel="noreferrer">PUBLISH <span>↗</span></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+    <div class="nav-border">
+      <nav class="wrap nav" id="mainNav">
+        <a href="/" class="nav-link active" data-category="All">Home</a>
+        <a href="#latest" class="nav-link" data-category="Travel">Travel</a>
+        <a href="#latest" class="nav-link" data-category="Tourism">Tourism</a>
+        <a href="#latest" class="nav-link" data-category="Business">Business</a>
+        <a href="#latest" class="nav-link" data-category="Culture">Culture</a>
+        <a href="#latest" class="nav-link" data-category="Sustainability">Sustainability</a>
+        <a href="#latest" class="nav-link" data-category="Indonesia">Indonesia</a>
+        <a href="#latest" class="nav-link" data-category="Southeast Asia">Southeast Asia</a>
+      </nav>
+    </div>
+    <div class="search-panel wrap" id="searchPanel" hidden>
+      <input id="searchInput" type="search" placeholder="Search stories, places and topics…" aria-label="Search stories">
+      <button id="searchClose" class="text-button">Close</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="homeView">
+    <div class="edition-row"><span class="eyebrow">THE DAILY EDITION</span><span class="edition-note">Bali first. Beyond always.</span></div>
+    <section class="hero-grid" id="hero"></section>
+
+    <section class="latest-section" id="latest">
+      <div class="section-heading"><div><span class="eyebrow">STAY IN THE KNOW</span><h2>Latest stories<span class="red-dot">.</span></h2></div><span class="section-side">FRESH PERSPECTIVES, EVERY DAY</span></div>
+      <div class="filter-row" id="filters">
+        <button class="filter-chip selected" data-filter="All">All stories</button>
+        <button class="filter-chip" data-filter="Travel">Travel</button>
+        <button class="filter-chip" data-filter="Tourism">Tourism</button>
+        <button class="filter-chip" data-filter="Business">Business</button>
+        <button class="filter-chip" data-filter="Culture">Culture</button>
+        <button class="filter-chip" data-filter="Sustainability">Sustainability</button>
+      </div>
+      <div class="story-grid" id="storyGrid"></div>
+      <div class="load-row"><button class="outline-button" id="loadMore">LOAD MORE STORIES <span>↓</span></button></div>
+    </section>
+
+    <section class="newsletter">
+      <div><span class="eyebrow light">THE BALI PRESS BRIEFING</span><h2>A little perspective.<br>In your inbox.</h2><p>A considered read on the stories shaping Bali and the region.</p></div>
+      <form name="newsletter" method="POST" data-netlify="true" class="newsletter-form"><input type="hidden" name="form-name" value="newsletter"><label class="sr-only" for="email">Email address</label><input id="email" name="email" type="email" placeholder="Your email address" required><button type="submit">SUBSCRIBE ↗</button><small>Occasional updates. No noise.</small></form>
+    </section>
+  </main>
+
+  <main class="wrap article-view" id="articleView" hidden>
+    <button class="back-link" id="backHome">← BACK TO THE FRONT PAGE</button>
+    <article id="articleContent"></article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-top"><a class="brand brand-footer" href="/"><span class="brand-mark">B</span><span>BALI<span class="brand-red">PRESS</span><small>THE ISLAND. THE REGION. THE STORY.</small></span></a><p>Independent journalism from Bali,<br>Indonesia and Southeast Asia.</p><a href="mailto:hello@balipress.com" class="footer-contact">CONTACT THE DESK ↗</a></div>
+    <div class="wrap footer-bottom"><span>© <span id="year"></span> BALIPRESS. ALL RIGHTS RESERVED.</span><span>INDEPENDENT BY NATURE.</span></div>
+  </footer>
+  <script src="/app.js"></script>
+</body>
+</html>

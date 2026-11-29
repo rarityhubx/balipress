@@ -1,0 +1,49 @@
+const state = { articles: [], filter: "All", query: "", visible: 6 };
+const $ = (s, root=document) => root.querySelector(s);
+const esc = (s="") => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = d => d ? new Date(d+"T00:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}) : "";
+const imageFallback = "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=85";
+function storyLink(a){return `/#/story/${encodeURIComponent(a.slug)}`}
+function card(a){return `<article class="story-card"><a href="${storyLink(a)}"><div class="image-wrap"><img loading="lazy" src="${esc(a.image||imageFallback)}" alt="${esc(a.image_alt||a.title)}"></div><div class="category">${esc(a.category)}</div><h3>${esc(a.title)}</h3><p>${esc(a.excerpt)}</p><div class="meta">${esc(a.location)} &nbsp;·&nbsp; ${fmt(a.date)} &nbsp;·&nbsp; ${esc(a.author)}</div></a></article>`}
+function renderHome(){
+  const published=state.articles.filter(a=>a.status!=="Draft");
+  const featured=published.find(a=>a.featured)||published[0];
+  const side=published.filter(a=>a.slug!==featured?.slug).slice(0,3);
+  if(featured){
+    $("#hero").innerHTML=`<a class="hero-main" href="${storyLink(featured)}"><img src="${esc(featured.image||imageFallback)}" alt="${esc(featured.image_alt||featured.title)}"><div class="hero-copy"><div class="eyebrow">${esc(featured.category)} / ${esc(featured.location)}</div><h1>${esc(featured.title)}</h1><p>${esc(featured.excerpt)}</p><div class="meta">${fmt(featured.date)} &nbsp;·&nbsp; ${esc(featured.author)} &nbsp;&nbsp; <span class="read-link">READ STORY ↗</span></div></div></a><div class="hero-side">${side.map(a=>`<a class="side-story" href="${storyLink(a)}"><img src="${esc(a.image||imageFallback)}" alt="${esc(a.image_alt||a.title)}"><div><div class="category">${esc(a.category)}</div><h3>${esc(a.title)}</h3><div class="meta">${fmt(a.date)}</div></div></a>`).join("")}</div>`;
+  }
+  renderGrid();
+}
+function renderGrid(){
+  const list=state.articles.filter(a=>a.status!=="Draft")
+    .filter(a=>state.filter==="All"||a.category===state.filter)
+    .filter(a=>!state.query||`${a.title} ${a.excerpt} ${a.category} ${a.location}`.toLowerCase().includes(state.query.toLowerCase()));
+  $("#storyGrid").innerHTML=list.slice(0,state.visible).map(card).join("")||`<div class="empty-state">No stories found. Try another section or search.</div>`;
+  $("#loadMore").hidden=list.length<=state.visible;
+}
+function renderArticle(){
+  const slug=decodeURIComponent(location.hash.split("/")[2]||"");
+  const a=state.articles.find(x=>x.slug===slug);
+  if(!a){location.hash="";return}
+  $("#homeView").hidden=true;$("#articleView").hidden=false;
+  $("#articleContent").innerHTML=`<header class="article-header"><div class="category">${esc(a.category)} / ${esc(a.location)}</div><h1>${esc(a.title)}</h1><div class="dek">${esc(a.excerpt)}</div><div class="meta">BY ${esc(a.author)} &nbsp;·&nbsp; ${fmt(a.date)}</div></header><img class="article-hero" src="${esc(a.image||imageFallback)}" alt="${esc(a.image_alt||a.title)}"><div class="article-body">${a.body}</div>${a.source_url?`<aside class="source-note"><strong>Source note:</strong> This is a sample editorial mockup based on reporting originally published by ${esc(a.source_name||"the linked publication")}. It is not an independently verified BaliPress report. <a href="${esc(a.source_url)}" target="_blank" rel="noreferrer">Read the original source ↗</a></aside>`:""}`;
+  window.scrollTo(0,0);
+}
+function home(){ $("#articleView").hidden=true;$("#homeView").hidden=false; }
+async function init(){
+  $("#today").textContent=new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"});
+  $("#year").textContent=new Date().getFullYear();
+  try{state.articles=await fetch("/articles.json").then(r=>r.json())}catch(e){$("#hero").innerHTML='<p>Articles are loading. Please refresh in a moment.</p>';return}
+  renderHome();
+  if(location.hash.startsWith("#/story/"))renderArticle();
+}
+$("#filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;state.filter=b.dataset.filter;state.visible=6;document.querySelectorAll(".filter-chip").forEach(x=>x.classList.toggle("selected",x===b));renderGrid()});
+$("#loadMore").addEventListener("click",()=>{state.visible+=6;renderGrid()});
+$("#searchToggle").addEventListener("click",()=>{$("#searchPanel").hidden=!$("#searchPanel").hidden;$("#searchInput").focus()});
+$("#searchClose").addEventListener("click",()=>{$("#searchPanel").hidden=true;state.query="";$("#searchInput").value="";renderGrid()});
+$("#searchInput").addEventListener("input",e=>{state.query=e.target.value;state.visible=12;$("#latest").scrollIntoView({behavior:"smooth",block:"start"});renderGrid()});
+$("#menuToggle").addEventListener("click",()=>$("#mainNav").classList.toggle("open"));
+$("#mainNav").addEventListener("click",e=>{const a=e.target.closest("[data-category]");if(!a)return;state.filter=a.dataset.category;document.querySelectorAll(".filter-chip").forEach(x=>x.classList.toggle("selected",x.dataset.filter===state.filter));renderGrid();$("#mainNav").classList.remove("open")});
+$("#backHome").addEventListener("click",()=>{location.hash="";window.scrollTo(0,0)});
+window.addEventListener("hashchange",()=>{if(location.hash.startsWith("#/story/"))renderArticle();else home()});
+init();

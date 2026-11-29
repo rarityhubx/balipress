@@ -1,1 +1,56 @@
-# balipress
+# BaliPress — Netlify-ready editorial website
+
+A lightweight, responsive editorial website with a Git-based publishing workflow.
+
+## Daily publishing workflow
+
+This project uses **Pages CMS** (https://pagescms.org/) for the editorial interface. This avoids relying on Netlify Identity / Git Gateway, which Netlify currently marks as deprecated.
+
+1. Put this project in a GitHub repository.
+2. In Netlify, choose **Add new site → Import an existing project** and connect that GitHub repository.
+3. Netlify should detect `netlify.toml`. Build command: `npm run build`; publish directory: `dist`.
+4. Open https://app.pagescms.org/ and sign in with GitHub.
+5. Install/authorize the Pages CMS GitHub App for the repository.
+6. Pages CMS reads the `.pages.yml` configuration in the project.
+7. Open the **Articles** collection to create a story, upload a lead image, set the category/date, write the article, and save.
+8. Saving commits the article to GitHub. Netlify detects the commit and rebuilds the website automatically.
+
+You do not need to edit HTML, CSS or JavaScript to publish a story.
+
+## Article fields
+
+- Headline
+- Publication date
+- Section/category
+- Location
+- Author
+- Short summary
+- Main image upload
+- Image description (alt text)
+- Feature on homepage
+- Publishing status (Published or Draft)
+- Original source / attribution
+- Source URL
+- Article body (rich text)
+
+## Local preview
+
+Requires Node.js 20+.
+
+```bash
+npm install
+npm run build
+npx serve dist
+```
+
+## Important note about the starter articles
+
+The initial sample stories are editorial mockups based on topics reported by BaliNewsID. They include attribution links and are not presented as original BaliPress reporting. Verify facts, figures, dates and official statements independently before publishing them as real news.
+
+## Updating the site identity
+
+Search for `BALI PRESS`, `balipress.com`, and the tagline in `index.html` / `app.js` if you want to change the branding or connect a different domain.
+
+## Netlify forms
+
+A basic newsletter signup form is included as a Netlify form. Enable form detection in the Netlify site dashboard after deployment if you plan to collect subscribers.
