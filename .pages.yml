@@ -27,15 +27,13 @@ content:
         type: select
         options:
           values:
-            - Travel
-            - Tourism
-            - Business
+            - Art
+            - Nature
             - Culture
-            - Sustainability
-            - Policy & Visa
-            - Indonesia
-            - Southeast Asia
-            - Opinion
+            - Luxury
+            - Dine
+            - Law
+            - Beyond
       - name: location
         label: Location
         type: string
