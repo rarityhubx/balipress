@@ -5,10 +5,14 @@ const fmt = d => d ? new Date(d+"T00:00:00").toLocaleDateString("en-US",{month:"
 const imageFallback = "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=85";
 function storyLink(a){return `/#/story/${encodeURIComponent(a.slug)}`}
 function card(a){return `<article class="story-card"><a href="${storyLink(a)}"><div class="image-wrap"><img loading="lazy" src="${esc(a.image||imageFallback)}" alt="${esc(a.image_alt||a.title)}"></div><div class="category">${esc(a.category)}</div><h3>${esc(a.title)}</h3><p>${esc(a.excerpt)}</p><div class="meta">${esc(a.location)} &nbsp;·&nbsp; ${fmt(a.date)} &nbsp;·&nbsp; ${esc(a.author)}</div></a></article>`}
-function renderHome(){
-  const published=state.articles.filter(a=>a.status!=="Draft");
+function getTopStories(published){
   const featured=published.find(a=>a.featured)||published[0];
   const side=published.filter(a=>a.slug!==featured?.slug).slice(0,3);
+  return {featured,side,topStories:[featured,...side].filter(Boolean)};
+}
+function renderHome(){
+  const published=state.articles.filter(a=>a.status!=="Draft");
+  const {featured,side}=getTopStories(published);
   if(featured){
     $("#hero").innerHTML=`<a class="hero-main" href="${storyLink(featured)}"><img src="${esc(featured.image||imageFallback)}" alt="${esc(featured.image_alt||featured.title)}"><div class="hero-copy"><div class="eyebrow">${esc(featured.category)} / ${esc(featured.location)}</div><h1>${esc(featured.title)}</h1><p>${esc(featured.excerpt)}</p><div class="meta">${fmt(featured.date)} &nbsp;·&nbsp; ${esc(featured.author)} &nbsp;&nbsp; <span class="read-link">READ STORY ↗</span></div></div></a><div class="hero-side">${side.map(a=>`<a class="side-story" href="${storyLink(a)}"><img src="${esc(a.image||imageFallback)}" alt="${esc(a.image_alt||a.title)}"><div><div class="category">${esc(a.category)}</div><h3>${esc(a.title)}</h3><div class="meta">${fmt(a.date)}</div></div></a>`).join("")}</div>`;
   }
@@ -26,8 +30,12 @@ function renderGrid(){
     Beyond: "Beyond"
   };
   $("#sectionTitle").innerHTML = `${esc(titleMap[state.filter] || "Editor's picks")}<span class="red-dot">.</span>`;
-  const list=state.articles.filter(a=>a.status!=="Draft")
-    .filter(a=>state.filter==="All"||a.category===state.filter)
+  const published=state.articles.filter(a=>a.status!=="Draft");
+  const {topStories}=getTopStories(published);
+  const topStorySlugs=new Set(topStories.map(a=>a.slug));
+  const list=published
+    // "Editor's picks" shows fresh stories, not the hero and sidebar stories already displayed above.
+    .filter(a=>state.filter==="All" ? !topStorySlugs.has(a.slug) : a.category===state.filter)
     .filter(a=>!state.query||`${a.title} ${a.excerpt} ${a.category} ${a.location}`.toLowerCase().includes(state.query.toLowerCase()));
   $("#storyGrid").innerHTML=list.slice(0,state.visible).map(card).join("")||`<div class="empty-state">No stories found. Try another section or search.</div>`;
   $("#loadMore").hidden=list.length<=state.visible;
