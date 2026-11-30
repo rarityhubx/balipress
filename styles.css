@@ -132,15 +132,16 @@ a.promo-image-link:hover img{opacity:.92}
 .promo-image-link{
   display:block;
   width:100%;
+  aspect-ratio:1920 / 350;
   line-height:0;
   overflow:hidden;
 }
 .promo-image-link img{
   display:block;
   width:100%;
-  height:auto;
-  max-height:none;
-  object-fit:contain;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
 }
 a.promo-image-link:hover img{opacity:.94}
 #promoBanner[hidden]{display:none!important}
