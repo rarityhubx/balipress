@@ -10,7 +10,7 @@ excerpt: >-
   The Bali Tourism Board has voiced its opposition to proposals to legalize
   casinos and gambling on the island, arguing that such a move would contradict
   Bali’s long-standing tourism vision.
-image: /uploads/BTB.jpg
+image: /uploads/casino.jpg
 image_alt: TB/GIPI Bali Chairman Ida Bagus Agung Partha Adnyana
 featured: false
 editors_pick: true
