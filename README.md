@@ -130,3 +130,9 @@ The stylesheet also disables the navigation scrollbar and its arrow controls whi
 
 - Replaced `assets/balipress-logo.png` with the newly supplied transparent dark-green and pink BaliPress logo. The same asset is used in the header and footer.
 - Added responsive top spacing between the navigation and the homepage hero: 38px desktop, 32px tablet, 26px mobile.
+
+
+## Logo deployment path correction
+
+The BaliPress logo is stored at `public/assets/balipress-logo.png`.
+The Netlify build script copies the contents of `public/` into `dist/`, which makes the deployed URL `/assets/balipress-logo.png` available to both the header and footer. Do not put this logo in a root-level `assets/` folder; that folder is not copied by the current build script.
