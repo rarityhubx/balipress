@@ -9,8 +9,8 @@ excerpt: >-
   destinations across Asia Pacific.
 image: /uploads/251202-hilton-stories-osaka-escape-japan-jp-0217brtv3-conradosaka.avif
 image_alt: Hilton osaka escape japan conrad osaka
-featured: false
-editors_pick: true
+featured: true
+editors_pick: false
 status: Published
 ---
 Planning your next getaway? The Hilton Sale brings an exciting opportunity to discover Asia Pacific while saving up to 25% on your stay. From Japan and South Korea to China and other popular destinations across the region, enjoy exclusive seasonal rates at participating Hilton hotels and resorts.
