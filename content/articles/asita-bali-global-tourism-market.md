@@ -1,12 +1,12 @@
 ---
-title: Bali's Local Tourism Products Look Toward a Wider Global Market
+title: "From Bali to the World: Local Tourism Products Seek Global Recognition"
 date: 2026-10-20
 category: Luxury
 location: Bali, Indonesia
 author: BaliPress Desk
-excerpt: A partnership involving ASITA Bali and an international travel platform
-  points to a wider push to connect local tourism operators with overseas
-  visitors.
+excerpt: >-
+  A partnership involving ASITA Bali and an international travel platform points
+  to a wider push to connect local tourism operators with overseas visitors.
 image: /uploads/bali craft.jpg
 image_alt: Travellers exploring a tropical destination
 featured: false
