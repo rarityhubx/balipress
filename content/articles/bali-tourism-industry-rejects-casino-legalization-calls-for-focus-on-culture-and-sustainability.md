@@ -13,7 +13,7 @@ excerpt: >-
 image: /uploads/BTB.jpg
 image_alt: TB/GIPI Bali Chairman Ida Bagus Agung Partha Adnyana
 featured: false
-editors_pick: false
+editors_pick: true
 status: Published
 source_name: The Bali Tourism Board (BTB)
 ---
