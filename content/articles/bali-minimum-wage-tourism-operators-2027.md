@@ -1,16 +1,20 @@
 ---
-title: "Bali's 2027 Wage Increase Puts Tourism Operators Under Pressure"
+title: Bali’s 2027 Wage Increase Raises Costs for Tourism Businesses
 date: 2026-11-28
 category: Law
 location: Denpasar, Bali
 author: BaliPress Desk
-excerpt: "A sharp rise in the provincial minimum wage is prompting recreation and tourism businesses to revisit budgets, staffing plans and pricing ahead of the new year."
-image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1600&q=85"
-image_alt: "Aerial view of Bali's coastline and green landscape"
+excerpt: >-
+  A sharp rise in the provincial minimum wage is prompting recreation and
+  tourism businesses to revisit budgets, staffing plans and pricing ahead of the
+  new year.
+image: /uploads/balii.jpg
+image_alt: Aerial view of Bali's coastline and green landscape
 featured: true
+editors_pick: false
 status: Published
 source_name: BaliNewsID
-source_url: "https://balinewsid.com/bali-minimum-wage-rises-42-15-percent-recreation-park-operators-seek-more-time-to-adjust/"
+source_url: https://balinewsid.com/bali-minimum-wage-rises-42-15-percent-recreation-park-operators-seek-more-time-to-adjust/
 ---
 Bali's tourism and recreation businesses are reviewing their operating plans after the provincial government set a substantial increase to the 2027 minimum wage.
 
