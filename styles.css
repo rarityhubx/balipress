@@ -210,3 +210,34 @@ body{background:var(--paper);color:var(--ink)}
   .brand-image img{width:min(235px,54vw);max-height:58px}
   .brand-footer img{width:min(210px,55vw);max-height:52px}
 }
+
+
+/* Fix: remove visible navigation scrollbar and its arrow buttons */
+.nav {
+  overflow: visible !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+.nav::-webkit-scrollbar,
+.nav::-webkit-scrollbar-button,
+.nav::-webkit-scrollbar-track,
+.nav::-webkit-scrollbar-thumb {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+.nav-border {
+  overflow: hidden;
+}
+@media (max-width: 850px) {
+  .nav {
+    overflow: visible !important;
+  }
+}
+
+
+/* BaliPress editorial copy refinements */
+.nav-link.active,
+.nav-link.active:hover {
+  color: var(--red) !important;
+}

@@ -108,3 +108,19 @@ When installing an update, replace `.pages.yml`, `index.html`, `app.js`, `build.
 ## Warm editorial visual refresh
 
 This update changes the site palette to warm blush/cream, deep olive and BaliPress pink, and replaces the text-built wordmark with the supplied transparent logo at `assets/balipress-logo.png`. It preserves the homepage structure, article rendering, Pages CMS configuration, and single-image promotion banner logic from the recovery baseline. When applying to an existing repository, replace `index.html`, `styles.css`, and add `assets/balipress-logo.png`; keep your existing article content, uploads, and CMS-managed data unchanged.
+
+
+## Logo and navigation scrollbar fix
+
+This package includes `assets/balipress-logo.png`, the supplied BaliPress logo used by both the header and footer. Keep the `assets` folder at the repository root when deploying; do not upload only `index.html` and `styles.css`.
+
+The stylesheet also disables the navigation scrollbar and its arrow controls while preserving all seven navigation links.
+
+
+## Additional editorial text refinements
+
+- Active Discover navigation text is pink.
+- Removed the "THE BALI EDITION" eyebrow and "Bali is the beginning. The world is the story." edition note.
+- Removed "INDEPENDENT PERSPECTIVES FROM BALI & BEYOND" from the top strapline while retaining the date element.
+- Changed the Editor's Picks side label to "THE STORIES SELECTED BY OUR EDITORS".
+- Preserved the supplied logo asset and navigation scrollbar fix.
