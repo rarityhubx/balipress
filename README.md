@@ -104,3 +104,7 @@ The Editor's Picks section has no category-filter row and no Discover More butto
 Promotion Banner in Pages CMS uses ONE landscape image (`image`) plus alt text and destination URL. Recommended artwork: 1920 × 600 px. The same image scales proportionally on all devices without alternate crops or stretching.
 
 When installing an update, replace `.pages.yml`, `index.html`, `app.js`, `build.mjs`, and `styles.css`; keep `content/articles/` and `public/uploads/` unchanged. Update `content/settings/promo-banner.json` to the single-image schema.
+
+## Warm editorial visual refresh
+
+This update changes the site palette to warm blush/cream, deep olive and BaliPress pink, and replaces the text-built wordmark with the supplied transparent logo at `assets/balipress-logo.png`. It preserves the homepage structure, article rendering, Pages CMS configuration, and single-image promotion banner logic from the recovery baseline. When applying to an existing repository, replace `index.html`, `styles.css`, and add `assets/balipress-logo.png`; keep your existing article content, uploads, and CMS-managed data unchanged.

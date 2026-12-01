@@ -132,19 +132,81 @@ a.promo-image-link:hover img{opacity:.92}
 .promo-image-link{
   display:block;
   width:100%;
-  aspect-ratio:1920 / 350;
   line-height:0;
   overflow:hidden;
 }
 .promo-image-link img{
   display:block;
   width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:center;
+  height:auto;
+  max-height:none;
+  object-fit:contain;
 }
 a.promo-image-link:hover img{opacity:.94}
 #promoBanner[hidden]{display:none!important}
 @media(max-width:540px){
   .promo-banner{margin:38px 0 55px}
+}
+
+/* BaliPress warm editorial refresh — cream, olive and signature pink */
+:root{
+  --paper:#F3E2D8;
+  --surface:#FAF0EA;
+  --ink:#292A17;
+  --muted:#77745F;
+  --line:#D8C6BA;
+  --red:#F00068;
+}
+body{background:var(--paper);color:var(--ink)}
+.topline{background:#292A17;color:#F3E2D8}
+.site-header{background:rgba(243,226,216,.97)}
+.nav-border{border-color:var(--line)}
+.nav-link{color:#514F3C}
+.nav-link.active,.nav-link:hover{color:#292A17}
+.nav-link.active:after{background:var(--red)}
+.search-panel input{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.text-button{color:var(--red)}
+.eyebrow{color:var(--red)}
+.edition-note,.section-side,.meta{color:var(--muted)}
+.hero-main{background:#292A17;color:#fff}
+.hero-main:after{background:linear-gradient(0deg,rgba(18,19,10,.88),rgba(18,19,10,.02) 75%)}
+.hero-copy .eyebrow{color:#FF8BB7}
+.side-story{border-color:var(--line)}
+.side-story .category,.story-card .category,.article-header .category{color:var(--red)}
+.section-heading{border-color:#B8AA9B}
+.story-card .image-wrap{background:#E7D5CA}
+.story-card p{color:#77745F}
+.filter-chip{border-color:#C7B6AA;color:#5B5947}
+.filter-chip.selected,.filter-chip:hover{background:var(--red);border-color:var(--red);color:#fff}
+.outline-button{border-color:#77745F;color:var(--ink)}
+.outline-button:hover{background:var(--red);border-color:var(--red);color:#fff}
+.outline-button span,.contact-chevron{color:var(--red)}
+.manifesto{background:#E9D5C9}
+.eyebrow.light{color:var(--red)}
+.manifesto h2{color:var(--ink)}
+.manifesto h2 em{color:#A84A6B}
+.manifesto p{color:#66624F}
+.site-footer{border-color:var(--line)}
+.footer-bottom{border-color:var(--line);color:#817B6C}
+.footer-contact{color:var(--ink);border-color:var(--red)}
+.contact-dropdown{background:#FAF0EA;border-color:var(--line);box-shadow:0 12px 35px rgba(56,39,28,.14)}
+.contact-dropdown>div{color:#393827;border-color:var(--line)}
+.contact-label{color:var(--red)}
+.article-header .dek{color:#68634F}
+.article-body{color:#393827}
+.article-body a,.source-note a{color:#D9005D}
+.source-note{background:#E9D5C9;color:#5F5A49}
+.back-link{color:var(--red)}
+.latest-all-section{border-color:var(--line)}
+.promo-banner{background:transparent}
+.promo-link{border-color:#A89B8E;color:var(--ink)}
+.promo-link span{color:var(--red)}
+.promo-link:hover{background:var(--red);border-color:var(--red);color:#fff}
+.empty-state{color:var(--muted)}
+.brand-image{display:block;line-height:0;letter-spacing:normal}
+.brand-image img{display:block;width:min(310px,34vw);height:auto;max-height:78px;object-fit:contain;object-position:left center}
+.brand-footer img{width:min(245px,30vw);max-height:62px}
+@media(max-width:540px){
+  .brand-image img{width:min(235px,54vw);max-height:58px}
+  .brand-footer img{width:min(210px,55vw);max-height:52px}
 }

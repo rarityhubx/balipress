@@ -1,6 +1,7 @@
 {
-  "enabled": true,
-  "image": "/uploads/Experience Bali at Sunset (1).png",
-  "alt_text": "escape to Bali",
-  "open_new_tab": false
+  "enabled": false,
+  "image": "",
+  "alt_text": "",
+  "destination_url": "",
+  "open_new_tab": true
 }
