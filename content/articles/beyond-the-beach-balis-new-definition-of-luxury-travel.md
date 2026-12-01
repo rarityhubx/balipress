@@ -1,15 +1,17 @@
 ---
-title: "Beyond the Beach: Bali's New Definition of Luxury Travel"
+title: Bali’s New Luxury Era Goes Beyond Five-Star Resorts and Beach Clubs
 date: 2026-11-29
 category: Luxury
 location: Bali
 author: Dicky
-excerpt: A new perspective on luxury travel in Bali, where thoughtful
-  architecture, meaningful experiences, wellness and a deeper connection with
-  the island matter as much as beautiful accommodation.
+excerpt: >-
+  A new perspective on luxury travel in Bali, where thoughtful architecture,
+  meaningful experiences, wellness and a deeper connection with the island
+  matter as much as beautiful accommodation.
 image: /uploads/anantara uluwatu.jpg
 image_alt: Luxury tropical accommodation in Bali surrounded by lush natural landscapes
 featured: true
+editors_pick: false
 status: Published
 ---
 *In Bali, luxury is becoming about more than beautiful villas and infinity pools. It is about slowing down, discovering local culture and experiencing the island in a more meaningful way.*
