@@ -1,16 +1,20 @@
 ---
-title: "Bali's Tourism Model Faces Renewed Questions After 2027 Travel Warning"
+title: Bali Faces Fresh Questions Over Its Tourism Future Ahead of 2027
 date: 2026-11-24
 category: Nature
 location: Bali, Indonesia
 author: BaliPress Desk
-excerpt: "Environmental groups say the island's latest international warning should prompt a closer look at land use, water security, waste and the future of tourism."
-image: "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1600&q=85"
-image_alt: "Bali rice terraces and tropical landscape"
+excerpt: >-
+  Environmental groups say the island's latest international warning should
+  prompt a closer look at land use, water security, waste and the future of
+  tourism.
+image: /uploads/bali.jpg
+image_alt: Bali rice terraces and tropical landscape
 featured: false
+editors_pick: false
 status: Published
 source_name: BaliNewsID
-source_url: "https://balinewsid.com/bali-named-on-fodors-2027-no-list-over-environmental-concerns-coalition-demands-government-action/"
+source_url: https://balinewsid.com/bali-named-on-fodors-2027-no-list-over-environmental-concerns-coalition-demands-government-action/
 ---
 Bali's place on an international travel industry's 2027 caution list has renewed debate about how the island manages the pressures that come with global popularity.
 
