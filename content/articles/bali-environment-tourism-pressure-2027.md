@@ -8,7 +8,7 @@ excerpt: >-
   Environmental groups say the island's latest international warning should
   prompt a closer look at land use, water security, waste and the future of
   tourism.
-image: /uploads/bali.jpg
+image: /uploads/bali dancer.jpg
 image_alt: Bali rice terraces and tropical landscape
 featured: false
 editors_pick: false
