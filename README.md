@@ -124,3 +124,9 @@ The stylesheet also disables the navigation scrollbar and its arrow controls whi
 - Removed "INDEPENDENT PERSPECTIVES FROM BALI & BEYOND" from the top strapline while retaining the date element.
 - Changed the Editor's Picks side label to "THE STORIES SELECTED BY OUR EDITORS".
 - Preserved the supplied logo asset and navigation scrollbar fix.
+
+
+## Latest correction
+
+- Replaced `assets/balipress-logo.png` with the newly supplied transparent dark-green and pink BaliPress logo. The same asset is used in the header and footer.
+- Added responsive top spacing between the navigation and the homepage hero: 38px desktop, 32px tablet, 26px mobile.

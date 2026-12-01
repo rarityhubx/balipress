@@ -241,3 +241,48 @@ body{background:var(--paper);color:var(--ink)}
 .nav-link.active:hover {
   color: var(--red) !important;
 }
+
+
+/* Restore editorial breathing room below the main navigation */
+#homeView > .hero-grid {
+  padding-top: 38px;
+}
+@media (max-width: 850px) {
+  #homeView > .hero-grid {
+    padding-top: 32px;
+  }
+}
+@media (max-width: 540px) {
+  #homeView > .hero-grid {
+    padding-top: 26px;
+  }
+}
+
+/* Keep the supplied wide transparent wordmark crisp and fully visible */
+.brand-image img,
+.brand-footer img {
+  display: block;
+  height: auto;
+  object-fit: contain;
+  object-position: left center;
+}
+.brand-image img {
+  width: min(310px, 36vw);
+  max-width: 100%;
+  max-height: none;
+}
+.brand-footer img {
+  width: min(245px, 30vw);
+  max-width: 100%;
+  max-height: none;
+}
+@media (max-width: 540px) {
+  .brand-image img {
+    width: min(235px, 58vw);
+    max-height: none;
+  }
+  .brand-footer img {
+    width: min(210px, 55vw);
+    max-height: none;
+  }
+}
