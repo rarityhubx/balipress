@@ -83,9 +83,9 @@ content:
         label: Show promotion banner
         type: boolean
       - name: image
-        label: Banner image (1920 × 600 px)
+        label: Banner image (1920 × 350 px)
         type: image
-        description: Recommended landscape size: 1920 × 600 px. One image for desktop, tablet and mobile.
+        description: "Recommended landscape size: 1920 × 350 px. One image for desktop, tablet and mobile."
       - name: alt_text
         label: Image description
         type: string
@@ -95,7 +95,4 @@ content:
       - name: open_new_tab
         label: Open link in new tab
         type: boolean
-
-settings:
-  cache: true
 
