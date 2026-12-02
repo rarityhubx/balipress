@@ -3,7 +3,7 @@ title: The Art of Seeing Bali Differently
 date: 2026-12-01
 category: Art
 location: Ubud, Bali
-author: RB
+author: BaliPress
 excerpt: >-
   How a new generation of artists is interpreting the island beyond its familiar
   imagery.
