@@ -5,7 +5,7 @@ title: >-
 date: 2026-10-01
 category: Culture
 location: Bali
-author: Dicky
+author: BaliPress
 excerpt: >-
   Bali provincial government accelerates development of the Bali Cultural Center
   (Pusat Kebudayaan Bali/PKB). With its core zone targeted for completion by
