@@ -12,6 +12,21 @@
 .manifesto{margin:0 0 85px;padding:58px 60px;background:#20231e;text-align:center}.eyebrow.light{color:#f08a76}.manifesto h2{font:600 clamp(34px,5vw,55px)/1.08 var(--serif);margin:16px 0}.manifesto h2 em{color:#d6a99d;font-weight:500}.manifesto p{font-size:12px;color:#b5b8ad;line-height:1.7}
 .site-footer{border-top:1px solid var(--line);padding:38px 0 18px}.footer-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:38px}.brand-footer{font-size:27px}.brand-footer small{font-size:7px}.footer-top p{font:italic 15px/1.5 var(--serif);color:#999c92}.footer-contact{font-size:9px;letter-spacing:.14em;font-weight:700;border-bottom:1px solid var(--red);padding-bottom:7px}.footer-bottom{border-top:1px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;color:#777a70;font-size:8px;letter-spacing:.14em}
 .article-view{padding:35px 0 80px}.back-link{border:0;background:none;color:var(--red);font-size:9px;letter-spacing:.15em;font-weight:700;padding:0 0 28px;cursor:pointer}.article-header{max-width:880px;margin:0 auto 25px}.article-header .category{font-size:9px;letter-spacing:.17em;color:var(--red);font-weight:700;text-transform:uppercase}.article-header h1{font:600 clamp(38px,6vw,66px)/1.04 var(--serif);letter-spacing:-.035em;margin:17px 0}.article-header .dek{font:20px/1.5 var(--serif);color:#b3b6ac;max-width:740px}.article-header .meta{margin-top:22px}.article-hero{width:100%;max-height:620px;object-fit:cover;margin:12px 0 8px}.article-body{max-width:740px;margin:38px auto;font:18px/1.9 var(--serif);color:#dedfd8}.article-body p{margin:0 0 1.35em}.article-body h2,.article-body h3{font-family:var(--serif);line-height:1.2;margin:1.6em 0 .6em}.article-body a{color:#f08a76;text-decoration:underline}.source-note{max-width:740px;margin:30px auto;padding:17px 20px;background:#22251f;font-size:11px;line-height:1.7;color:#b9bcb2}.source-note a{color:#f08a76;font-weight:700}.empty-state{grid-column:1/-1;padding:45px 0;color:var(--muted);font:20px var(--serif)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* Consistent images inside article content */
+.article-body img {
+  display: block;
+  width: 100%;
+  height: 420px;
+  object-fit: contain;
+  margin: 28px auto;
+}
+
+/* Mobile image sizing */
+@media (max-width: 540px) {
+  .article-body img {
+    height: 260px;
+  }
+}
 .article-view p {
   text-align: justify;
 }
