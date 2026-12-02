@@ -3,7 +3,7 @@ title: Where Tradition Finds a New Canvas
 date: 2026-12-01
 category: Art
 location: Ubud
-author: RB
+author: BaliPress
 excerpt: Inside the evolving world of contemporary Balinese art.
 image: /uploads/jnana.jpg
 image_alt: Jnana Bali - Ubud-based collective of traditional artists
