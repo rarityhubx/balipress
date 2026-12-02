@@ -5,7 +5,7 @@ title: >-
 date: 2026-12-01
 category: Law
 location: Bali
-author: Dicky
+author: BaliPress
 excerpt: >-
   The Bali Tourism Board has voiced its opposition to proposals to legalize
   casinos and gambling on the island, arguing that such a move would contradict
