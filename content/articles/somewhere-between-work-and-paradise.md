@@ -3,7 +3,7 @@ title: Somewhere Between Work and Paradise
 date: 2026-12-01
 category: Beyond
 location: Bali
-author: RB
+author: BaliPress
 excerpt: >-
   Across the island, a growing mix of entrepreneurs, designers, independent
   professionals and remote workers are finding ways to build careers without
