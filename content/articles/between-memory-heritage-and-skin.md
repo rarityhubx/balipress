@@ -9,8 +9,8 @@ excerpt: >-
   memory and the art of tattooing.
 image: /uploads/astari_achiel_portrait.jpg
 image_alt: Astari Achiel explores heritage, memory and the enduring language of love.
-featured: true
-editors_pick: false
+featured: false
+editors_pick: true
 status: Published
 ---
 /Some artists find inspiration in the world around them; others find it in the things they carry within. For Astari Achiel, better known as Bebi, the two are closely connected. Born in Jakarta in 1984 and raised in an artistic family surrounded by film, visual art and music, Bebi is a product designer whose creative expression moves between music, drawing and handpoked tattoo art. His work draws deeply from Indonesia's cultural heritage, bringing traditional visual elements into a contemporary artistic language.
