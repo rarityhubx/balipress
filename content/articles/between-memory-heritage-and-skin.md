@@ -25,7 +25,7 @@ This connection between memory and artistic expression became particularly visib
 
 Perhaps what makes Bebi's work compelling is the quiet conversation it creates between the past and the present. His tattoos are not simply decorative interpretations of traditional patterns, but personal expressions of a cultural inheritance that continues to evolve. Through carefully considered symbols and handpoked lines, he brings together individual memory and collective identity, allowing traditional visual languages to find new meaning on the skin. For Bebi, the body is more than a canvas. It is a place where stories, memories and traditions can live on.
 
-***Artist:** Astari Achiel (Bebi)*
+***Artist:** Astari Achiel /Bebi.asac (Instagram)*
 
 ***Born:** Jakarta, 1984*
 
