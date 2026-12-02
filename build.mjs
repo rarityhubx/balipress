@@ -55,7 +55,7 @@ await fs.writeFile(path.join(OUT, 'promo-banner.json'), JSON.stringify(promoBann
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://balipress.com/</loc></url>
+  <url><loc>https://balipress.net/</loc></url>
 </urlset>`;
 await fs.writeFile(path.join(OUT, 'sitemap.xml'), sitemap);
 console.log(`Built BaliPress with ${articles.length} articles.`);
