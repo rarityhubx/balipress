@@ -25,7 +25,11 @@ for (const file of files) {
   articles.push({
     slug,
     title: data.title || slug,
-    date: data.date || '',
+    date: data.date
+      ? (data.date instanceof Date
+         ? data.date.toISOString().slice(0, 10)
+         : String(data.date))
+      : '',
     category: data.category || 'Travel',
     location: data.location || 'Bali',
     author: data.author || 'BaliPress Desk',
