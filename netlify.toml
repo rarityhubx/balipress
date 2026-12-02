@@ -4,3 +4,7 @@
 
 [build.environment]
   NODE_VERSION = "20"
+[[redirects]]
+  from = "/story/*"
+  to = "/#/story/:splat"
+  status = 302
