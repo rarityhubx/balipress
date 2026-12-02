@@ -1,9 +1,9 @@
 ---
 title: Bali’s New Luxury Era Goes Beyond Five-Star Resorts and Beach Clubs
-date: 2026-11-29
+date: 2026-12-01
 category: Luxury
 location: Bali
-author: Dicky
+author: BaliPress
 excerpt: >-
   A new perspective on luxury travel in Bali, where thoughtful architecture,
   meaningful experiences, wellness and a deeper connection with the island
