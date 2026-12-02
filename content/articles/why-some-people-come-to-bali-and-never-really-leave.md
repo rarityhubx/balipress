@@ -3,7 +3,7 @@ title: Why Some People Come to Bali and Never Really Leave
 date: 2026-12-01
 category: Beyond
 location: Bali
-author: RB
+author: BaliPress
 excerpt: Personal stories about finding a different kind of life on the island
 image: /uploads/balipress_why_some_people_never_leave.png
 image_alt: a woman enjoying her time in Bali
