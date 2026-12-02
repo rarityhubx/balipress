@@ -2,7 +2,7 @@
 title: >-
   325 Days Overstaying: Filipina Woman Deported from Bali and Blacklisted by
   Indonesian Immigration
-date: 2026-11-25
+date: 2026-09-25
 category: Law
 location: Bali
 author: Balipress
@@ -11,7 +11,7 @@ excerpt: >-
   Office during an independent operation in Tabanan District on November 11,
   2026. An examination subsequently confirmed that her immigration permit had
   expired, leaving her without valid authorization to remain in Indonesia.
-image: /uploads/filipina woman.jpeg
+image: /uploads/filipina woman2.jpg
 image_alt: SA - a Filipina woman with Indonesia Immigration officer
 featured: false
 editors_pick: false
