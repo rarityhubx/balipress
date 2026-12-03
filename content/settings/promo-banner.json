@@ -1,7 +1,6 @@
 {
-  "enabled": false,
-  "image": "",
-  "alt_text": "",
-  "destination_url": "",
-  "open_new_tab": true
+  "enabled": true,
+  "image": "/uploads/Bali Sunset_ More Than an Island Escape.png",
+  "alt_text": "Bali, more than just an escape",
+  "open_new_tab": false
 }
