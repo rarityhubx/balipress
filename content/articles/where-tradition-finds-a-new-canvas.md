@@ -7,7 +7,7 @@ author: BaliPress
 excerpt: Inside the evolving world of contemporary Balinese art.
 image: /uploads/jnana.jpg
 image_alt: Jnana Bali - Ubud-based collective of traditional artists
-featured: true
+featured: false
 editors_pick: false
 status: Published
 source_name: "@Jnana Bali"
