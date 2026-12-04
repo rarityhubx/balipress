@@ -14,7 +14,6 @@ featured: false
 editors_pick: false
 status: Published
 source_name: BaliNewsID
-source_url: https://balinewsid.com/bali-named-on-fodors-2027-no-list-over-environmental-concerns-coalition-demands-government-action/
 ---
 Bali's place on an international travel industry's 2027 caution list has renewed debate about how the island manages the pressures that come with global popularity.
 
@@ -33,5 +32,3 @@ The coalition cited in the original report has called for stronger environmental
 For visitors, responsible travel can start with practical choices: respecting local rules, reducing waste, conserving water and supporting locally rooted businesses.
 
 For policymakers and the industry, the challenge is more structural. Long-term tourism resilience depends on protecting the natural and cultural assets that make Bali distinctive.
-
-*This is a sample editorial mockup based on the linked source report, not an independent BaliPress investigation.*
