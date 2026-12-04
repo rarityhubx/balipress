@@ -9,7 +9,7 @@ excerpt: >-
   prompt a closer look at land use, water security, waste and the future of
   tourism.
 image: /uploads/bali dancer.jpg
-image_alt: Bali rice terraces and tropical landscape
+image_alt: Bali young dancer
 featured: false
 editors_pick: false
 status: Published
