@@ -7,8 +7,8 @@ author: BaliPress
 excerpt: Personal stories about finding a different kind of life on the island
 image: /uploads/balipress_why_some_people_never_leave.webp
 image_alt: a woman enjoying her time in Bali
-featured: false
-editors_pick: true
+featured: true
+editors_pick: false
 status: Published
 source_name: BaliPress
 ---
