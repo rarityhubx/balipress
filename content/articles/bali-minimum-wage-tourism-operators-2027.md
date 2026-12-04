@@ -10,7 +10,7 @@ excerpt: >-
   new year.
 image: /uploads/balii.jpg
 image_alt: Aerial view of Bali's coastline and green landscape
-featured: true
+featured: false
 editors_pick: false
 status: Published
 source_name: BaliNewsID
