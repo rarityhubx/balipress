@@ -10,7 +10,7 @@ excerpt: >-
 image: /uploads/bali craft.jpg
 image_alt: Travellers exploring a tropical destination
 featured: false
-editors_pick: true
+editors_pick: false
 status: Published
 source_name: BaliNewsID
 ---
