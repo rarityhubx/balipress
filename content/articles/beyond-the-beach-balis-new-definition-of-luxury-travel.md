@@ -1,7 +1,7 @@
 ---
 title: Bali’s New Luxury Era Goes Beyond Five-Star Resorts and Beach Clubs
 date: 2026-12-01
-category: Luxury
+category: Stay
 location: Bali
 author: BaliPress
 excerpt: >-
@@ -10,7 +10,7 @@ excerpt: >-
   matter as much as beautiful accommodation.
 image: /uploads/anantara uluwatu.jpg
 image_alt: Luxury tropical accommodation in Bali surrounded by lush natural landscapes
-featured: true
+featured: false
 editors_pick: false
 status: Published
 ---
