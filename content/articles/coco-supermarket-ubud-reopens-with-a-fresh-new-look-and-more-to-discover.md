@@ -21,3 +21,5 @@ The refreshed supermarket brings together an even more complete selection of pro
 There is also something new to discover upstairs. The second floor is home to **Coco Dewata**, a dedicated Bali merchandise shop offering a collection inspired by the island, giving visitors another reason to explore beyond the supermarket aisles. 
 
 Behind the new look is a months-long effort involving careful planning, coordination and teamwork, all carried out while keeping the store accessible to customers. The result is more than a refreshed space: it is a renewed shopping destination in Ubud, bringing everyday convenience, a broader product selection and a touch of Bali under one roof.
+
+![](/uploads/balipress_coco_supermarket.webp)
