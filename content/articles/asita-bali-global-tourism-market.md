@@ -13,7 +13,6 @@ featured: false
 editors_pick: true
 status: Published
 source_name: BaliNewsID
-source_url: https://balinewsid.com/asita-bali-partners-with-getyourguide-to-bring-local-tourism-products-to-the-global-market/
 ---
 Bali's travel industry continues to look for ways to connect locally operated experiences with international demand.
 
@@ -28,5 +27,3 @@ Digital distribution can help smaller operators reach visitors who may not find 
 For Bali, the opportunity is to make sure that digital growth benefits a broad range of local businesses and communities, rather than concentrating demand in a small number of established operators.
 
 The next measure of success will be how many local experiences gain meaningful access to international customers and how that value is shared.
-
-*Sample editorial mockup based on the linked source report. Verify current partnership terms and availability before publishing as news.*
