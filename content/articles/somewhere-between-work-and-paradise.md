@@ -9,7 +9,7 @@ excerpt: >-
   professionals and remote workers are finding ways to build careers without
   necessarily subscribing to the traditional idea of where a successful life
   should happen.
-image: /uploads/Tropical Pavilion Workspace in Bali.png
+image: /uploads/Tropical Pavilion Workspace in Bali.webp
 image_alt: The people redefining what it means to build a life in Bali.
 featured: false
 editors_pick: false
