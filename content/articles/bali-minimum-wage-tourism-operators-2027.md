@@ -14,7 +14,6 @@ featured: true
 editors_pick: false
 status: Published
 source_name: BaliNewsID
-source_url: https://balinewsid.com/bali-minimum-wage-rises-42-15-percent-recreation-park-operators-seek-more-time-to-adjust/
 ---
 Bali's tourism and recreation businesses are reviewing their operating plans after the provincial government set a substantial increase to the 2027 minimum wage.
 
@@ -27,9 +26,3 @@ The discussion highlights a balancing act for the island's visitor economy: impr
 Tourism is made up of businesses with very different operating models, from village-managed attractions and small operators to large companies. A change in labour costs can affect each of them differently.
 
 For visitors, the wider question is whether higher operating expenses will influence prices for activities and services. For workers, the focus remains on whether the policy translates into better income and fair employment conditions.
-
-### What to watch next
-
-The coming weeks will show how businesses adjust their budgets and whether further guidance is provided. BaliPress will continue to follow the policy's impact on workers, operators and travellers.
-
-*This is a sample editorial mockup based on the linked source report. Figures and policy details should be checked against official documents before publication.*
