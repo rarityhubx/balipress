@@ -11,7 +11,7 @@ excerpt: >-
 image: /uploads/coco_supermarket_ubud_relaunch.webp
 image_alt: Ubud’s Coco Supermarket Has a New Look — and a New Surprise Upstairs!
 featured: false
-editors_pick: false
+editors_pick: true
 status: Published
 ---
 Coco Supermarket Ubud has officially reopened following an extensive transformation, welcoming customers back with a refreshed look and an expanded shopping experience. The renovation was completed in carefully planned phases over several months, allowing the supermarket to remain open throughout the process without disrupting daily operations. From the storage and cold rooms to the delicatessen, fresh produce section, cashier area and façade, each part of the store was gradually rejuvenated through a coordinated effort.
