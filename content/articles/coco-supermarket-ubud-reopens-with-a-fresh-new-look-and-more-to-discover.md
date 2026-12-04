@@ -1,7 +1,7 @@
 ---
 title: Coco Supermarket Ubud Reopens with a Fresh New Look and More to Discover
 date: 2026-11-29
-category: Beyond
+category: Style
 location: Ubud, Bali
 author: BaliPress
 excerpt: >-
