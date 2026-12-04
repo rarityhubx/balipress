@@ -1,7 +1,7 @@
 ---
 title: "From Bali to the World: Local Tourism Products Seek Global Recognition"
 date: 2026-10-20
-category: Luxury
+category: Beyond
 location: Bali, Indonesia
 author: BaliPress Desk
 excerpt: >-
