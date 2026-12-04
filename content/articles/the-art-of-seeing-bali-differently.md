@@ -9,7 +9,7 @@ excerpt: >-
   imagery.
 image: /uploads/bali painting 3.jpg
 image_alt: Young Bali Dancer
-featured: true
+featured: false
 editors_pick: false
 status: Published
 source_name: BaliPress
