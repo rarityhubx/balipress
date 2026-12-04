@@ -5,7 +5,7 @@ category: Beyond
 location: Bali
 author: BaliPress
 excerpt: Personal stories about finding a different kind of life on the island
-image: /uploads/balipress_why_some_people_never_leave.png
+image: /uploads/balipress_why_some_people_never_leave.webp
 image_alt: a woman enjoying her time in Bali
 featured: false
 editors_pick: true
