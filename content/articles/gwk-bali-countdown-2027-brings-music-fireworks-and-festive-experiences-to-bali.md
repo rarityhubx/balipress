@@ -10,7 +10,8 @@ excerpt: >-
   GWK Cultural Park is preparing for the sixth edition of GWK Bali Countdown,
   returning from 23 December 2026 to 2 January 2027 under the theme Reflect &
   Celebrate.
-image: /uploads/bali_cnm_is_back_article_main.webp
+image: /uploads/gwk-culturalpark-event.webp
+image_alt: GWK fireworks event
 featured: false
 editors_pick: false
 status: Published
