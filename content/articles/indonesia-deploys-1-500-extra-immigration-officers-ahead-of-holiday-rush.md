@@ -10,8 +10,8 @@ excerpt: >-
   2027 holiday period.
 image: /uploads/bali_airport_autogate_article_main.webp
 image_alt: Bali airport auto gate
-featured: false
-editors_pick: true
+featured: true
+editors_pick: false
 status: Published
 source_name: Baliwananews
 ---
