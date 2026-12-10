@@ -3,7 +3,7 @@ title: >-
   GWK Bali Countdown 2027 Brings Music, Fireworks and Festive Experiences to
   Bali
 date: 2026-12-10
-category: Beyond
+category: Culture
 location: Badung
 author: BaliPress
 excerpt: >-
