@@ -11,7 +11,7 @@ excerpt: >-
 image: /uploads/bali_airport_autogate_article_main.webp
 image_alt: Bali airport auto gate
 featured: false
-editors_pick: false
+editors_pick: true
 status: Published
 source_name: Baliwananews
 ---
