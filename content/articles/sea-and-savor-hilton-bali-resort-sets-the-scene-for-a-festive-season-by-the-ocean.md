@@ -14,7 +14,7 @@ image: /uploads/enchanted_christmas_eve_feast_hilton_article_main.webp
 image_alt: The Enchanted Christmas Eve Feast at Hilton Bali Resort
 featured: true
 editors_pick: false
-status: Draft
+status: Published
 ---
 This festive season, Hilton Bali Resort is bringing the celebrations closer to the sea with *Sea and Savor*, a programme of dining experiences, family activities and New Year festivities running from 24 December 2026 to 7 January 2027. Inspired by the resort’s oceanfront setting, the concept brings together coastal living and the pleasure of sharing good food, with Christmas gatherings, international culinary experiences and elegant dinners leading into the arrival of 2027.
 
