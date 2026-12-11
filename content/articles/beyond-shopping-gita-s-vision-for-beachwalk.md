@@ -11,7 +11,7 @@ image: /uploads/gita bw.jpg
 image_alt: Beachwalk - a destination that extends beyond everyday shopping
 featured: false
 editors_pick: true
-status: Draft
+status: Published
 ---
 A shopping centre is no longer defined solely by the brands it houses, but by the experiences it creates. At Beachwalk Shopping Center in Kuta, General Manager Gita Sunarwulan carries a key responsibility: maintaining Beachwalk’s position as Bali’s number one shopping mall while ensuring it continues to evolve with changing lifestyles and visitor expectations. Her approach brings together retail, lifestyle, culture and community, creating a destination that extends beyond everyday shopping.
 
