@@ -12,8 +12,8 @@ excerpt: >-
   Rakabuming Raka’s resignation. 
 image: /uploads/amran-sulaiman-sugiono_article_main.webp
 image_alt: " Agriculture Minister Andi Amran Sulaiman and Foreign Minister Sugiono"
-featured: true
-editors_pick: false
+featured: false
+editors_pick: true
 status: Published
 ---
 **JAKARTA** — Indonesia’s People’s Consultative Assembly (MPR) has finalised preparations for a plenary session scheduled for Friday, 11 December 2026, to elect and inaugurate a new vice president following Gibran Rakabuming Raka’s resignation. MPR Chairman Ahmad Muzani confirmed that all arrangements, including invitations, session materials and alternative voting procedures, were ready ahead of the meeting.
