@@ -1,5 +1,5 @@
 ---
-title: "One Island, Two Days: The Bali Coastal Road Trip from Sanur to Kuta"
+title: "One Island, Two Days: The Ultimate Coastal Road Trip"
 date: 2026-12-11
 category: Nature
 location: Bali
